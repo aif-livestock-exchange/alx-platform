@@ -1,0 +1,14 @@
+﻿10 objects imported automatically (use -v 2 for details).
+
+PASS /
+PASS /register-farm/
+PASS /buyer-request/
+PASS /livestock-marketplace/
+PASS /market-intelligence/
+PASS /price-index/
+PASS /report-price/
+PASS /profitability/
+PASS /admin/
+PHOTOGRAPH: PASS
+PRICE REPORTS: 1
+LIVESTOCK LISTINGS: 1

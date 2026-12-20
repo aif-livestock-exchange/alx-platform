@@ -1,0 +1,13 @@
+﻿{% if farm.status|lower == "verified" %}
+    <span class="alx-badge alx-verified">
+        &#10003; ALX Verified Farm
+    </span>
+{% elif farm.status|lower == "suspended" %}
+    <span class="alx-badge alx-suspended">
+        Suspended
+    </span>
+{% else %}
+    <span class="alx-badge alx-pending">
+        Verification Pending
+    </span>
+{% endif %}

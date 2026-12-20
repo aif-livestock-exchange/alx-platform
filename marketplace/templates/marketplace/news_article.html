@@ -1,0 +1,62 @@
+
+{% extends "marketplace/alx_base.html" %}
+{% block title %}ALX | {{ article.title }}{% endblock %}
+{% block content %}
+<main class="alx-page">
+
+<article class="card" style="max-width:900px;margin:auto">
+<a href="/news/">Return to News Centre</a>
+<p><span class="badge">{{ article.get_category_display }}</span></p>
+
+<h1>{{ article.title }}</h1>
+{% if article.cover_photo %}
+<img src="{% url 'alx_news_cover' article.pk %}"
+alt="{{ article.title }}"
+loading="lazy"
+style="width:100%;max-height:550px;object-fit:contain;border-radius:8px;border:2px solid #C5A45D">
+{% if article.photo_credit %}
+<p><small>Photo: {{ article.photo_credit }}</small></p>
+{% endif %}
+{% endif %}
+
+<p>{{ article.author }} | {{ article.published_at|date:"d F Y" }}</p>
+
+<div style="border-left:4px solid #C5A45D;padding:20px;background:#F8F6EF">
+<strong>{{ article.summary }}</strong>
+</div>
+
+<div style="line-height:1.9">
+{{ article.content|linebreaks }}
+</div>
+
+{% if article.source_name or article.source_url %}
+<hr>
+<h3>Information Source</h3>
+{% if article.source_url %}
+<a href="{{ article.source_url }}" target="_blank" rel="noopener noreferrer">
+{{ article.source_name|default:"Original source" }}
+</a>
+{% else %}
+<p>{{ article.source_name }}</p>
+{% endif %}
+{% endif %}
+
+</article>
+{% if related %}
+<section style="margin-top:30px">
+<h2>Related Agricultural Insights</h2>
+<div class="grid">
+{% for item in related %}
+<div class="card">
+<span class="badge">{{ item.get_category_display }}</span>
+<h3>{{ item.title }}</h3>
+<p>{{ item.summary }}</p>
+<a class="button" href="{% url 'alx_news_article' item.slug %}">Read Article</a>
+</div>
+{% endfor %}
+</div>
+</section>
+{% endif %}
+
+</main>
+{% endblock %}

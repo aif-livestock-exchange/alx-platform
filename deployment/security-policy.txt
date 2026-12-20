@@ -1,0 +1,16 @@
+﻿ALX PRODUCTION SECURITY POLICY
+
+01. HTTPS required for all public connections.
+02. Production debugging must remain disabled.
+03. Database credentials must remain confidential.
+04. Administrator access must be restricted.
+05. User permissions must be verified.
+06. Database backups must be encrypted.
+07. Security incidents must be documented.
+08. Software dependencies must be maintained.
+09. SSL certificates must be renewed automatically where supported.
+10. Public deployment requires management approval.
+11. Investor records must not be publicly accessible.
+12. External live news automation remains excluded.
+
+STATUS: PRE-DEPLOYMENT POLICY

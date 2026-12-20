@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALX | Investor Workspace</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F8F6EF;color:#242424;font-family:Arial,sans-serif}
+header{background:#163B2B;color:white;padding:30px}
+header h1{margin:10px 0}
+.brand{color:#C5A45D;font-weight:bold;letter-spacing:2px}
+main{max-width:1200px;margin:auto;padding:24px}
+.portfolio{background:white;padding:24px;border-radius:14px;margin-bottom:24px;border:1px solid #ddd}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.card{background:#F8F6EF;padding:20px;border-radius:10px;border-left:4px solid #C5A45D}
+.card strong{display:block;color:#163B2B;font-size:23px;margin-top:10px}
+.asset{border:1px solid #ddd;padding:20px;margin-top:18px;border-radius:10px}
+canvas{width:100%;max-width:900px;height:auto}
+a{color:#163B2B;font-weight:bold}
+.status{color:#52645a}
+@media(max-width:600px){
+main{padding:12px}
+header{padding:20px}
+.portfolio{padding:15px}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="brand">AIF LIVESTOCK EXCHANGE</div>
+<h1>Private Investor Workspace</h1>
+<p>Investment records, livestock growth and financial oversight.</p>
+</header>
+
+<main>
+<a href="/account/dashboard/">Back to Account Dashboard</a>
+<p id="status" role="status">Loading investment records...</p>
+<div id="portfolios"></div>
+</main>
+
+<script src="/static/marketplace/js/alx-charts.js"></script>
+
+<script>
+const money = value => new Intl.NumberFormat("en-NG", {
+    style:"currency",
+    currency:"NGN"
+}).format(Number(value));
+
+function element(tag, text, className){
+    const node = document.createElement(tag);
+    if(text !== undefined) node.textContent = text;
+    if(className) node.className = className;
+    return node;
+}
+
+function card(container, label, value){
+    const box = element("div", undefined, "card");
+    box.append(element("span", label));
+    box.append(element("strong", value));
+    container.append(box);
+}
+
+async function loadInvestments(){
+    const status = document.getElementById("status");
+    const root = document.getElementById("portfolios");
+
+    try{
+        const response = await fetch("/api/my-investments/", {
+            credentials:"same-origin",
+            cache:"no-store"
+        });
+
+        if(response.status === 401){
+            status.textContent = "Please sign in to access your investment records.";
+            const link = element("a", " Sign in");
+            link.href = "/account/login/";
+            status.append(link);
+            return;
+        }
+
+        if(!response.ok) throw new Error("Request failed");
+
+        const data = await response.json();
+
+        status.textContent = data.total_portfolios
+            ? data.total_portfolios + " investment portfolio(s)"
+            : "No investment portfolio has been assigned to your account.";
+
+        for(const p of data.portfolios){
+            const section = element("section", undefined, "portfolio");
+
+            section.append(element("h2", p.reference));
+            section.append(element("p",
+                p.investment_type + " | " +
+                (p.active ? "Active" : "Closed")
+            ));
+
+            const grid = element("div", undefined, "grid");
+
+            card(grid, "Livestock Assets", p.total_assets);
+            card(grid, "Total Deposits", money(p.total_deposits));
+            card(grid, "Recorded Expenses", money(p.total_expenses));
+            card(grid, "Sales Revenue", money(p.sales_revenue));
+            card(grid, "Settlements", money(p.total_settlements));
+            card(grid, "Recorded Cash Balance", money(p.recorded_cash_balance));
+
+            section.append(grid);
+
+            section.append(element("h2", "Livestock Performance"));
+
+            for(const a of p.assets){
+                const asset = element("div", undefined, "asset");
+
+                asset.append(element("h3", "Livestock " + a.ear_tag));
+                asset.append(element("p", a.breed + " | " + a.status));
+
+                const metrics = element("div", undefined, "grid");
+
+                card(metrics, "Purchase Weight", a.purchase_weight + " kg");
+                card(metrics, "Last Recorded Weight", a.last_recorded_weight + " kg");
+                card(metrics, "Weight Change", a.weight_gain + " kg");
+
+                asset.append(metrics);
+                asset.append(element("p", "Last weighed: " + a.last_weighed));
+
+                if(a.weight_history.length >= 2 && window.ALXCharts){
+                    const canvas = document.createElement("canvas");
+                    canvas.width = 900;
+                    canvas.height = 360;
+                    asset.append(canvas);
+
+                    window.ALXCharts.line(
+                        canvas,
+                        a.weight_history.map(r => r.date),
+                        a.weight_history.map(r => Number(r.weight)),
+                        "kg"
+                    );
+                }else{
+                    asset.append(element("p", "Growth chart requires at least two weight records."));
+                }
+
+                section.append(asset);
+            }
+
+            root.append(section);
+        }
+
+    }catch(error){
+        status.textContent = "Investment records could not be loaded. Please try again.";
+    }
+}
+
+loadInvestments();
+</script>
+</body>
+</html>

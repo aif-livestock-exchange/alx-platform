@@ -1,0 +1,176 @@
+<section class="alx-user-panel">
+    <div class="alx-panel-heading">
+        <span>ALX DIGITAL SERVICES</span>
+        <h2>Your Business Workspace</h2>
+        <p>Access livestock markets, business tools and agricultural intelligence.</p>
+    </div>
+
+    <div class="alx-service-grid">
+    <a class="alx-service-card"
+       href="/static/marketplace/investments/dashboard.html">
+        <h3>Investor Workspace</h3>
+        <p>Monitor livestock growth, investment portfolios,
+        financial records and performance.</p>
+    </a>
+    
+        <a href="/verified-farms/">
+            <small>09 / VERIFIED NETWORK</small>
+            <h3>Verified Farm Directory</h3>
+            <p>Discover verified agricultural businesses.</p>
+        </a>
+        
+
+        <a href="/livestock-marketplace/">
+            <small>01 / MARKETPLACE</small>
+            <h3>Livestock Exchange</h3>
+            <p>Explore available livestock and commercial opportunities.</p>
+        </a>
+
+        <a href="/farm-network/">
+            <small>02 / NETWORK</small>
+            <h3>Farm Directory</h3>
+            <p>Discover participating agricultural businesses.</p>
+        </a>
+
+        <a href="/buyer-request/">
+            <small>03 / PROCUREMENT</small>
+            <h3>Buyer Requests</h3>
+            <p>Submit livestock procurement requirements.</p>
+        </a>
+
+        <a href="/market-intelligence/">
+            <small>04 / INTELLIGENCE</small>
+            <h3>Market Intelligence</h3>
+            <p>Explore agricultural market information.</p>
+        </a>
+
+        <a href="/price-index/">
+            <small>05 / ANALYTICS</small>
+            <h3>Livestock Price Index</h3>
+            <p>Review available market price benchmarks.</p>
+        </a>
+
+        <a href="/profitability/">
+            <small>06 / BUSINESS TOOLS</small>
+            <h3>Profitability Calculator</h3>
+            <p>Evaluate livestock production costs and projected returns.</p>
+        </a>
+
+    </div>
+</section>
+
+<style>
+.alx-user-panel {
+    background: #F8F6EF;
+    border: 1px solid #dddcd3;
+    border-radius: 16px;
+    padding: 28px;
+    margin: 30px 0;
+}
+.alx-panel-heading span {
+    color: #163B2B;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.alx-panel-heading h2 {
+    color: #163B2B;
+    font-size: 30px;
+    margin: 12px 0;
+}
+.alx-service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+.alx-service-grid a {
+    display: block;
+    background: white;
+    border: 1px solid #deded6;
+    border-top: 3px solid #C5A45D;
+    border-radius: 10px;
+    padding: 22px;
+    color: #242424;
+    text-decoration: none;
+}
+.alx-service-grid a:hover {
+    border-color: #163B2B;
+    box-shadow: 0 6px 20px rgba(22,59,43,.09);
+}
+.alx-service-grid h3 {
+    color: #163B2B;
+    margin: 12px 0;
+}
+.alx-service-grid small {
+    color: #6b624b;
+    font-weight: 600;
+    font-size: 11px;
+}
+.alx-service-grid p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+</style>
+
+<!-- ALX-EXTENDED-SERVICES -->
+
+<section class="alx-user-panel">
+
+    <div class="alx-panel-heading">
+        <span>ALX ADVANCED SERVICES</span>
+        <h2>Business & Intelligence Centre</h2>
+    </div>
+
+    <div class="alx-service-grid">
+
+        <a href="/static/marketplace/exchange/search.html">
+            <small>MARKETPLACE</small>
+            <h3>Advanced Livestock Search</h3>
+            <p>Find verified livestock by location, weight and price.</p>
+        </a>
+
+        <a href="/static/marketplace/exchange/procurement.html">
+            <small>PROCUREMENT</small>
+            <h3>My Buyer Requests</h3>
+            <p>Monitor your submitted purchasing requirements.</p>
+        </a>
+
+        <a href="/static/marketplace/analytics/buyer-matching.html">
+            <small>COMMERCIAL SERVICES</small>
+            <h3>Buyer-to-Farm Matching</h3>
+            <p>Identify suitable livestock supply opportunities.</p>
+        </a>
+
+        <a href="/static/marketplace/analytics/market-dashboard.html">
+            <small>MARKET INTELLIGENCE</small>
+            <h3>Market Analytics</h3>
+            <p>Explore livestock price trends and regional data.</p>
+        </a>
+
+        <a href="/static/marketplace/analytics/investment-dashboard.html">
+            <small>FINANCIAL TOOLS</small>
+            <h3>Investment Calculator</h3>
+            <p>Calculate projected investment costs and returns.</p>
+        </a>
+
+        <a href="/static/marketplace/account/notifications.html">
+            <small>ACCOUNT SERVICES</small>
+            <h3>Notification Centre</h3>
+            <p>Review your account updates and internal alerts.</p>
+        </a>
+
+        {% if request.user.is_staff %}
+
+        <a href="/static/marketplace/management/executive.html">
+            <small>RESTRICTED MANAGEMENT</small>
+            <h3>Executive Management Centre</h3>
+            <p>Monitor platform operations and performance.</p>
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</section>
+

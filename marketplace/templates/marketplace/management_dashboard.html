@@ -1,0 +1,86 @@
+
+{% extends "marketplace/alx_base.html" %}
+{% block title %}ALX | Management Dashboard{% endblock %}
+{% block content %}
+
+<style>
+.dashboard-banner{
+background:#163B2B;
+color:#F8F6EF;
+padding:35px;
+border-bottom:4px solid #C5A45D;
+border-radius:12px;
+margin-bottom:30px;
+}
+.dashboard-banner h1{color:white}
+.dashboard-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:24px;
+}
+.dashboard-card{
+background:white;
+border-top:4px solid #C5A45D;
+padding:25px;
+border-radius:12px;
+}
+.dashboard-total{
+font-size:42px;
+font-weight:bold;
+color:#163B2B;
+margin:12px 0;
+}
+.dashboard-row{
+display:flex;
+justify-content:space-between;
+gap:15px;
+padding:13px 0;
+border-bottom:1px solid #ddd;
+}
+.dashboard-row strong{color:#163B2B}
+.dashboard-card .button{color:white}
+</style>
+
+<main class="alx-page">
+
+<div class="dashboard-banner">
+<div class="eyebrow">AUTHORISED MANAGEMENT ACCESS</div>
+<h1>ALX Management Dashboard</h1>
+<p>Sales, market intelligence and agricultural network operations.</p>
+<p>Welcome, {{ request.user.get_username }}.</p>
+</div>
+
+<h2>Operational Overview</h2>
+<p>Live statistics from the ALX database.</p>
+
+<div class="dashboard-grid">
+
+{% for section in sections %}
+<div class="dashboard-card">
+<h2>{{ section.title }}</h2>
+<div class="dashboard-total">{{ section.total }}</div>
+<p>Total registered records</p>
+
+{% for metric in section.metrics %}
+<div class="dashboard-row">
+<span>{{ metric.label }}</span>
+<strong>{{ metric.value }}</strong>
+</div>
+{% endfor %}
+
+<a class="button" href="{{ section.url }}">Manage Records</a>
+</div>
+{% empty %}
+<p>No management modules assigned to your account.</p>
+{% endfor %}
+
+</div>
+
+<section style="margin-top:30px">
+<h2>Administration and System Operations</h2>
+<p>Manage authorised users, records and operational permissions.</p>
+<a class="button" href="/admin/">Administration Portal</a>
+</section>
+
+</main>
+{% endblock %}

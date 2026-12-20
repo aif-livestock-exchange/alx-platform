@@ -1,0 +1,263 @@
+
+{% extends "marketplace/alx_base.html" %}
+{% load static %}
+{% load alx_news_tags %}
+{% block content %}
+
+<style>
+.alx-home{color:#242424;background:#F8F6EF}
+.alx-home .hero{background:#163B2B;color:white;padding:65px 30px;border-bottom:4px solid #C5A45D}
+.alx-home .hero h1{color:white;font-size:clamp(36px,5vw,60px);line-height:1.15}
+.alx-home .hero p{color:#F8F6EF;max-width:760px}
+.alx-home .eyebrow{color:#C5A45D;letter-spacing:2px;font-weight:bold}
+.alx-home .section{padding:40px 25px}
+.alx-home .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.alx-home .card{background:white;border:1px solid #ddd;border-top:4px solid #C5A45D;border-radius:10px;padding:25px}
+.alx-home .card h2{color:#163B2B}
+.alx-home .btn{display:inline-block;background:#163B2B;color:white;padding:13px 20px;border-radius:5px;text-decoration:none;font-weight:bold;margin:5px 0}
+.alx-home .hero .btn{background:#C5A45D;color:#163B2B}
+.alx-home .hero .outline{background:transparent;color:white;border:1px solid #C5A45D}
+.alx-home .badge{background:#F8F6EF;color:#163B2B;padding:7px;font-size:11px;font-weight:bold}
+.alx-home .trust{background:#163B2B;color:white}
+.alx-home .trust h2,.alx-home .trust h3{color:white}
+.alx-home .management{border-top:2px solid #C5A45D}
+</style>
+
+<div class="alx-home">
+
+
+<style>
+.alx-home .alx-photo-hero{
+display:grid;
+grid-template-columns:1.1fr 1fr;
+align-items:center;
+gap:40px;
+}
+.alx-hero-photo{margin:0}
+.alx-hero-photo img{
+width:100%;
+height:420px;
+object-fit:cover;
+border:2px solid #C5A45D;
+border-radius:12px;
+}
+.alx-hero-photo figcaption{
+color:#F8F6EF;
+font-size:13px;
+padding-top:10px;
+}
+@media(max-width:800px){
+.alx-home .alx-photo-hero{
+grid-template-columns:1fr;
+}
+.alx-hero-photo img{height:280px}
+}
+</style>
+<section class="hero alx-photo-hero"><div>
+<div class="eyebrow">AIF LIVESTOCK EXCHANGE</div>
+
+<!-- ALX-PREMIUM-HERO -->
+{% load static %}
+<style>
+.hero:has([data-alx-hero-title]),
+.hero-section:has([data-alx-hero-title]) {
+    background: linear-gradient(125deg, #10291F, #163B2B);
+}
+[data-alx-hero-title] {
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    color: #F8F6EF;
+}
+[data-alx-hero-title] span {
+    color: #C5A45D;
+}
+[data-alx-hero-photo] {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 35%;
+    border: 1px solid #C5A45D;
+    border-radius: 16px;
+    box-shadow: 0 18px 45px rgba(0,0,0,.25);
+}
+</style>
+<h1 data-alx-hero-title>Verified Farms.<br><span>Smarter Livestock Trade.</span></h1>
+<p>A dedicated agricultural exchange connecting livestock producers, buyers and agricultural businesses through farm verification, market intelligence and structured trading opportunities.</p>
+<a class="btn" href="/livestock-marketplace/">Explore Livestock</a>
+<a class="btn outline" href="/register-farm/">Join Our Farm Network</a>
+</div>
+<figure class="alx-hero-photo">
+<img src="{% static 'marketplace/images/livestock/aif-pig-side-profile-790462.webp' %}"
+alt="Authentic AIF farm photograph">
+<figcaption>AYANSHOLA INTERNATIONAL FARMS</figcaption>
+</figure>
+</section>
+
+<section class="section">
+<div class="eyebrow">ALX SERVICES</div>
+
+<section id="alx-founding-farm" style="background:#163B2B;color:#FFFFFF;padding:35px;border-radius:12px;margin:30px 0;border-bottom:4px solid #C5A45D;">
+
+<p style="color:#E5C477;font-weight:bold;letter-spacing:2px;">
+ALX FOUNDING FARM
+</p>
+
+<h2 style="color:#FFFFFF;font-size:30px;">
+Ayanshola International Farms
+</h2>
+
+<p style="color:#F8F6EF;font-size:16px;">
+The agricultural business behind AIF Livestock Exchange.
+Developing structured livestock operations, market intelligence
+and professional farm partnerships.
+</p>
+
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+
+<a href="/farm-network/" style="background:#C5A45D;color:#242424;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:bold;">
+Explore Farm Network
+</a>
+
+<a href="/partnerships/" style="border:1px solid white;color:white;padding:12px 20px;border-radius:6px;text-decoration:none;">
+Become a Partner
+</a>
+
+<a href="/news/" style="border:1px solid white;color:white;padding:12px 20px;border-radius:6px;text-decoration:none;">
+News and Publications
+</a>
+
+</div>
+</section>
+<h2>One Platform. Better Opportunities.</h2>
+
+<div class="grid">
+
+<div class="card">
+<span class="badge">01 | FARM NETWORK</span>
+<h2>Farm Registration</h2>
+<p>Register your farm for management assessment and new market opportunities.</p>
+<a class="btn" href="/register-farm/">Register Farm</a>
+</div>
+
+<div class="card">
+<span class="badge">02 | LIVESTOCK TRADING</span>
+<h2>Livestock Marketplace</h2>
+<p>Explore approved livestock listings or submit animals for sale.</p>
+<a class="btn" href="/livestock-marketplace/">Explore Marketplace</a>
+</div>
+
+<div class="card">
+<span class="badge">03 | PROCUREMENT</span>
+<h2>Buyer Requests</h2>
+<p>Submit livestock purchasing requirements for management review and buyer matching.</p>
+<a class="btn" href="/buyer-request/">Submit Request</a>
+</div>
+
+<div class="card">
+<span class="badge">04 | MARKET DATA</span>
+<h2>Market Intelligence</h2>
+<p>Explore verified buyer offers, asking prices and completed sales.</p>
+<a class="btn" href="/market-intelligence/">Explore Market Data</a>
+</div>
+
+<div class="card">
+<span class="badge">05 | PRICE BENCHMARKING</span>
+<h2>ALX Price Index</h2>
+<p>Track livestock price movements using qualifying verified transaction data.</p>
+<a class="btn" href="/price-index/">View Price Index</a>
+</div>
+
+<div class="card">
+<span class="badge">06 | PRICE REPORTING</span>
+<h2>Report Market Prices</h2>
+<p>Contribute livestock price information for management verification.</p>
+<a class="btn" href="/report-price/">Submit Price Report</a>
+</div>
+
+<div class="card">
+<span class="badge">07 | FINANCIAL INTELLIGENCE</span>
+<h2>Profitability Calculator</h2>
+<p>Calculate production expenses, projected profit and break-even selling prices.</p>
+<a class="btn" href="/profitability/">Calculate Profitability</a>
+</div>
+
+</div>
+</section>
+
+
+<section class="section">
+<div class="eyebrow">ALX NEWSROOM</div>
+<h2>Latest Agricultural Insights</h2>
+<p>Market developments, farm economics and agricultural knowledge.</p>
+
+{% alx_latest_news as latest_news %}
+
+<div class="grid">
+{% for article in latest_news %}
+<div class="card">
+
+{% if article.cover_photo %}
+<img src="{% url 'alx_news_cover' article.pk %}"
+alt="{{ article.title }}"
+loading="lazy"
+style="width:100%;height:230px;object-fit:cover;border-radius:8px;border:2px solid #C5A45D">
+{% if article.photo_credit %}
+<p><small>Photo: {{ article.photo_credit }}</small></p>
+{% endif %}
+{% endif %}
+<span class="badge">{{ article.get_category_display }}</span>
+<h2>{{ article.title }}</h2>
+<p>{{ article.summary }}</p>
+<p>{{ article.published_at|date:"d F Y" }}</p>
+<a class="btn" href="{% url 'alx_news_article' article.slug %}">Read Article</a>
+</div>
+{% empty %}
+<div class="card">
+<h2>ALX Agricultural Newsroom</h2>
+<p>New agricultural publications will appear here after editorial approval.</p>
+</div>
+{% endfor %}
+</div>
+
+<a class="btn" href="/news/">Explore All News</a>
+</section>
+
+{% include "marketplace/alx_media_gallery.html" %}
+<section class="section trust">
+<div class="eyebrow">OUR OPERATING PRINCIPLES</div>
+<h2>Built Around Trust</h2>
+
+<div class="grid">
+<div>
+<h3>Farm Verification</h3>
+<p>Management assessment of participating farms.</p>
+</div>
+<div>
+<h3>Market Transparency</h3>
+<p>Clear price classifications and verified market information.</p>
+</div>
+<div>
+<h3>Payment Discipline</h3>
+<p>Payment confirmation before livestock release.</p>
+</div>
+<div>
+<h3>Farmer Profitability</h3>
+<p>Better production and commercial decision-making.</p>
+</div>
+</div>
+</section>
+
+<section class="section management">
+<h3>ALX Management Portal</h3>
+<p>Restricted access for authorised management personnel.</p>
+<a class="btn" href="/admin/">Management Login</a>
+</section>
+
+</div>
+
+<!-- ALX-PHOTO-SHOWCASE -->
+{% include "marketplace/alx_photo_showcase.html" %}
+{% endblock %}

@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALX Farm Registration</title>
+<style>
+* {box-sizing:border-box}
+body {font-family:Arial,sans-serif;background:#f0f5f1;margin:0;color:#173b2b}
+header {background:#123b2a;color:white;padding:25px}
+main {max-width:600px;margin:30px auto;background:white;padding:30px;border-radius:12px}
+label {display:block;font-weight:bold;margin-bottom:8px}
+input:not([type=checkbox]) {width:100%;padding:12px;border:1px solid #ccc;border-radius:5px}
+button {background:#184d35;color:white;padding:15px;width:100%;border:0;border-radius:5px;cursor:pointer}
+a {color:#184d35}
+</style>
+</head>
+<body>
+<header>AIF | LIVESTOCK EXCHANGE</header>
+<main>
+<h1>Join Our Farm Network</h1>
+{% if submitted %}
+<h2>Registration received.</h2>
+<p>Your application is pending AIF verification.</p>
+{% else %}
+<p>Register your farm and connect with new market opportunities.</p>
+<form method="post">
+{% csrf_token %}
+{{ form.as_p }}
+<button type="submit">Submit Registration</button>
+</form>
+{% endif %}
+<p><a href="/">Return to Homepage</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+﻿AIF LIVESTOCK EXCHANGE (ALX)
+DEVELOPMENT CHECKPOINT
+
+Reference: ALX-D10
+Date: 18 December 2026
+Stage: Pre-production
+
+Core Marketplace: Implemented
+Market Intelligence: Implemented
+Market Analytics: Partially Verified
+Buyer Matching: Partially Verified
+Investment Calculator: Testing Pending
+Private Investor Portfolio: Unresolved
+Agricultural Newsroom: Manual
+Live News Automation: Excluded
+
+Production Architecture: Proposed
+Hosting: Pending
+Domain: Pending
+SSL: Pending
+Pilot Programme: Proposed
+Public Deployment: Not Authorised
+
+Release Decision: HOLD

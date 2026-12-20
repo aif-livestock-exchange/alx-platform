@@ -1,0 +1,51 @@
+﻿10 objects imported automatically (use -v 2 for details).
+
+{% extends "marketplace/alx_base.html" %}
+{% block content %}
+<section class="hero">
+<div class="eyebrow">AGRICULTURAL MARKETPLACE</div>
+<h1>Connecting Farms.<br>Creating Better Markets.</h1>
+<p>A dedicated livestock trading network designed to connect farmers, buyers and agricultural businesses through transparent transactions and professional farm verification.</p>
+<a class="btn" href="/buyer-request/">Submit Buyer Request</a>
+<a class="btn outline" href="/register-farm/">Join Our Farm Network</a>
+</section>
+
+<section class="section">
+<div class="eyebrow" style="color:#526c53">OUR SERVICES</div>
+<h2>One Platform. Better Opportunities.</h2>
+<div class="grid">
+<div class="card">
+<span class="badge">AVAILABLE</span>
+<h2>Farm Network</h2>
+<p>Register your farm and connect with new market opportunities.</p>
+<a class="btn" href="/register-farm/">Register Farm</a>
+</div>
+<div class="card">
+<span class="badge">AVAILABLE</span>
+<h2>Buyer Requests</h2>
+<p>Submit your livestock purchasing requirements for management review.</p>
+<a class="btn" href="/buyer-request/">Find Livestock</a>
+</div>
+<div class="card">
+<span class="badge">IN DEVELOPMENT</span>
+<h2>Sell Livestock</h2>
+<p>Submit livestock listings for assessment and buyer matching.</p>
+</div>
+<div class="card">
+<span class="badge">IN DEVELOPMENT</span>
+<h2>Market Intelligence</h2>
+<p>Access livestock market information and pricing trends.</p>
+</div>
+</div>
+</section>
+
+<section class="section" style="background:#e5ede5">
+<h2>Built Around Trust</h2>
+<div class="grid">
+<div><h3>Farm Verification</h3><p>Management review of participating farms.</p></div>
+<div><h3>Transparent Transactions</h3><p>Clear pricing and documented sales.</p></div>
+<div><h3>Payment Discipline</h3><p>Payment confirmation before livestock release.</p></div>
+</div>
+</section>
+{% endblock %}
+

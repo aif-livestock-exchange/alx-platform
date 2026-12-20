@@ -1,0 +1,26 @@
+
+{% extends "marketplace/alx_base.html" %}
+
+{% block content %}
+<section style="max-width:550px;margin:50px auto;padding:30px;background:#F8F6EF;border-top:5px solid #C5A45D;border-radius:12px;color:#242424;">
+
+<small style="color:#163B2B;">ALX ACCOUNT SECURITY</small>
+<h1 style="color:#163B2B;">{{ heading }}</h1>
+
+<p>{{ message }}</p>
+
+{% if not verified %}
+<form method="post">
+{% csrf_token %}
+<button type="submit" style="background:#163B2B;color:white;padding:14px 24px;border:0;border-radius:6px;">
+{% if confirm %}
+Confirm Email Address
+{% else %}
+Send Verification Email
+{% endif %}
+</button>
+</form>
+{% endif %}
+
+</section>
+{% endblock %}

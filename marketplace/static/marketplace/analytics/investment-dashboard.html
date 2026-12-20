@@ -1,0 +1,216 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALX | Investment Performance</title>
+
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#F8F6EF;color:#242424;font-family:Arial,sans-serif}
+header {background:#163B2B;color:white;padding:40px 6%;border-bottom:4px solid #C5A45D}
+main {max-width:1200px;margin:auto;padding:25px}
+h2,h3 {color:#163B2B}
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card {background:white;padding:24px;border:1px solid #ddd;border-radius:12px;margin-bottom:20px}
+label {display:block;font-size:14px;margin-bottom:6px}
+input {width:100%;padding:12px;border:1px solid #ccc;border-radius:6px}
+button {background:#163B2B;color:white;padding:14px 25px;border:0;border-radius:6px;cursor:pointer;margin-top:20px}
+.metric {font-size:27px;font-weight:bold;color:#163B2B}
+.bar {height:28px;background:#163B2B;border-radius:4px;min-width:0}
+.track {background:#eee;border-radius:4px;margin:8px 0 18px}
+.gold {background:#C5A45D}
+a {color:#163B2B}
+small {line-height:1.6}
+</style>
+</head>
+
+<body>
+
+<header>
+<small>AYANSHOLA INTERNATIONAL FARMS</small>
+<h1>Investment Performance Centre</h1>
+<p>Capital allocation, livestock valuation and financial projections.</p>
+</header>
+
+<main>
+
+<p><a href="/">Return to ALX</a></p>
+
+<form id="investmentForm" class="card">
+
+<h2>Investment Financial Inputs</h2>
+
+<div class="grid">
+
+<div>
+<label>Livestock Purchase Cost (NGN)</label>
+<input id="purchase" type="number" min="0" step="0.01" required value="0">
+</div>
+
+<div>
+<label>Feed Expenditure (NGN)</label>
+<input id="feed" type="number" min="0" step="0.01" required value="0">
+</div>
+
+<div>
+<label>Medication Cost (NGN)</label>
+<input id="medication" type="number" min="0" step="0.01" required value="0">
+</div>
+
+<div>
+<label>Housing Charges (NGN)</label>
+<input id="housing" type="number" min="0" step="0.01" required value="0">
+</div>
+
+<div>
+<label>Other Operational Expenses (NGN)</label>
+<input id="other" type="number" min="0" step="0.01" required value="0">
+</div>
+
+<div>
+<label>Total Livestock Weight (kg)</label>
+<input id="weight" type="number" min="0" step="0.01" required value="0">
+</div>
+
+<div>
+<label>Expected Selling Price/kg (NGN)</label>
+<input id="price" type="number" min="0" step="0.01" required value="0">
+</div>
+
+</div>
+
+<button type="submit">Calculate Investment Performance</button>
+
+</form>
+
+<div class="grid">
+
+<div class="card">
+<h3>Total Investment</h3>
+<div class="metric" id="total">NGN 0</div>
+</div>
+
+<div class="card">
+<h3>Estimated Market Value</h3>
+<div class="metric" id="revenue">NGN 0</div>
+</div>
+
+<div class="card">
+<h3>Projected Profit / Loss</h3>
+<div class="metric" id="profit">NGN 0</div>
+</div>
+
+<div class="card">
+<h3>Projected ROI</h3>
+<div class="metric" id="roi">N/A</div>
+</div>
+
+<div class="card">
+<h3>Break-even Price/kg</h3>
+<div class="metric" id="breakeven">N/A</div>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Investment Performance Comparison</h2>
+
+<p>Total Capital Invested</p>
+<div class="track"><div class="bar" id="costBar" style="width:0%"></div></div>
+
+<p>Estimated Market Value</p>
+<div class="track"><div class="bar gold" id="revenueBar" style="width:0%"></div></div>
+
+<h2>Expenditure Distribution</h2>
+
+<div id="expenses"></div>
+
+</div>
+
+<div class="card">
+<small>
+Financial projections depend on the accuracy of supplied figures.
+Estimated returns are not guaranteed.
+This calculator does not save personal investment records.
+</small>
+</div>
+
+</main>
+
+<script>
+
+const money = n => new Intl.NumberFormat("en-NG", {
+    style:"currency",
+    currency:"NGN"
+}).format(n);
+
+const get = id => Number(document.getElementById(id).value);
+
+const show = (id,value) => {
+    document.getElementById(id).textContent = value;
+};
+
+document.getElementById("investmentForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const expenses = [
+        ["Livestock Purchase",get("purchase")],
+        ["Feed Expenditure",get("feed")],
+        ["Medication",get("medication")],
+        ["Housing",get("housing")],
+        ["Other Expenses",get("other")]
+    ];
+
+    const total = expenses.reduce((sum,item) => sum + item[1],0);
+    const weight = get("weight");
+    const revenue = weight * get("price");
+    const profit = revenue - total;
+
+    show("total",money(total));
+    show("revenue",money(revenue));
+    show("profit",money(profit));
+    show("roi",total ? (profit/total*100).toFixed(2)+"%" : "N/A");
+    show("breakeven",weight ? money(total/weight) : "N/A");
+
+    document.getElementById("profit").style.color =
+        profit < 0 ? "#A52A2A" : "#163B2B";
+
+    const max = Math.max(total,revenue,1);
+
+    document.getElementById("costBar").style.width =
+        total/max*100+"%";
+
+    document.getElementById("revenueBar").style.width =
+        revenue/max*100+"%";
+
+    const container = document.getElementById("expenses");
+    container.replaceChildren();
+
+    expenses.forEach(([label,value]) => {
+
+        const p = document.createElement("p");
+
+        p.textContent = label + " | " + money(value) +
+            " | " + (total ? (value/total*100).toFixed(1) : "0") + "%";
+
+        const track = document.createElement("div");
+        track.className = "track";
+
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.width = (total ? value/total*100 : 0) + "%";
+
+        track.appendChild(bar);
+        container.append(p,track);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

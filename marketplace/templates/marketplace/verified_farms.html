@@ -1,0 +1,36 @@
+﻿{% extends "marketplace/alx_base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'marketplace/css/alx-farm-profile.css' %}">
+
+<section style="max-width:1200px;margin:30px auto;padding:20px;">
+
+    <small style="color:#163B2B;letter-spacing:2px;">
+        ALX VERIFIED AGRICULTURAL NETWORK
+    </small>
+
+    <h1 style="color:#163B2B;">Verified Farm Directory</h1>
+
+    <p>Discover verified agricultural businesses across the ALX network.</p>
+
+    <p><strong>{{ farms|length }}</strong> verified farms</p>
+
+    {% for farm in farms %}
+
+        {% include "marketplace/components/farm_profile.html" %}
+
+    {% empty %}
+
+        <p>No verified farms are currently available.</p>
+
+    {% endfor %}
+
+    <a href="/register-farm/" style="display:inline-block;background:#163B2B;color:white;padding:14px 22px;border-radius:8px;text-decoration:none;">
+        Register Your Farm
+    </a>
+
+</section>
+
+{% endblock %}

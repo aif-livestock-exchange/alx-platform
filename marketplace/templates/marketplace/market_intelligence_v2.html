@@ -1,0 +1,45 @@
+{% extends "marketplace/alx_base.html" %}
+{% block title %}ALX | Market Intelligence{% endblock %}
+{% block content %}
+<main class="alx-page">
+<h1>Market Intelligence</h1>
+
+<h2>Livestock Market Overview</h2>
+<p>Verified reports are separated by price classification. Offers and asking prices do not represent completed transactions.</p>
+
+{% for group in groups %}
+<section>
+<h2>{{ group.title }}</h2>
+<table>
+<thead>
+<tr>
+<th>Livestock</th>
+<th>State</th>
+<th>Market</th>
+<th>Grade</th>
+<th>Price</th>
+<th>Basis</th>
+<th>Report Date</th>
+</tr>
+</thead>
+<tbody>
+{% for r in group.reports %}
+<tr>
+<td>{{ r.livestock }}</td>
+<td>{{ r.state }}</td>
+<td>{{ r.market }}</td>
+<td>{{ r.grade }}</td>
+<td class="price">&#8358;{{ r.price|floatformat:2 }}</td>
+<td>{{ r.get_basis_display }}</td>
+<td>{{ r.report_date }}</td>
+</tr>
+{% empty %}
+<tr><td colspan="7">No verified reports available.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</section>
+{% endfor %}
+
+</main>
+{% endblock %}

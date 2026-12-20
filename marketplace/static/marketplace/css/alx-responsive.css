@@ -1,0 +1,82 @@
+﻿img, video {
+    max-width: 100%;
+    height: auto;
+}
+
+input, select, textarea, button {
+    max-width: 100%;
+}
+
+p, h1, h2, h3, td, th {
+    overflow-wrap: break-word;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #163B2B;
+    outline-offset: 3px;
+}
+
+@media screen and (max-width: 768px) {
+
+    .container {
+        width: 100%;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .hero h1 {
+        font-size: clamp(26px, 7vw, 36px);
+        line-height: 1.2;
+    }
+
+    .hero p {
+        font-size: 16px;
+        line-height: 1.65;
+    }
+
+    .service-grid,
+    .alx-service-grid,
+    .alx-farm-details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .alx-user-panel,
+    .alx-farm-profile {
+        padding: 18px;
+    }
+
+    input, select, textarea {
+        font-size: 16px;
+    }
+
+    button, .btn {
+        min-height: 44px;
+    }
+
+    .card, .service-card {
+        min-width: 0;
+    }
+
+    canvas {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

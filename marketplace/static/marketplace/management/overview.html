@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALX | Operations Overview</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F8F6EF;color:#242424;font-family:Arial,sans-serif}
+header{background:#163B2B;color:white;padding:30px}
+.brand{color:#C5A45D;letter-spacing:2px;font-weight:bold}
+main{max-width:1200px;margin:auto;padding:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:white;padding:24px;border-radius:12px;border-top:4px solid #C5A45D}
+.card strong{display:block;font-size:30px;color:#163B2B;margin-top:12px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.links a{background:#163B2B;color:white;padding:14px;text-decoration:none;border-radius:7px}
+@media(max-width:600px){main{padding:14px}header{padding:20px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">AIF LIVESTOCK EXCHANGE</div>
+<h1>Operations Command Centre</h1>
+<p>Farm network, marketplace and commercial oversight.</p>
+</header>
+
+<main>
+
+<p id="status" role="status">Loading operational records...</p>
+
+<div class="grid" id="metrics"></div>
+
+<h2>Management Services</h2>
+
+<div class="links">
+<a href="/admin/">Administration</a>
+<a href="/management-dashboard/">Management Dashboard</a>
+<a href="/management/market-oversight/">Market Oversight</a>
+<a href="/admin/marketplace/farm/">Farm Management</a>
+<a href="/admin/marketplace/buyerrequest/">Buyer Requests</a>
+<a href="/admin/marketplace/livestocklisting/">Livestock Listings</a>
+<a href="/admin/investments/investmentportfolio/">Investor Management</a>
+<a href="/static/marketplace/analytics/market-dashboard.html">Market Analytics</a>
+</div>
+
+</main>
+
+<script>
+async function loadSummary(){
+
+    const status = document.getElementById("status");
+    const metrics = document.getElementById("metrics");
+
+    try{
+
+        const response = await fetch("/api/management-summary/",{
+            credentials:"same-origin",
+            cache:"no-store"
+        });
+
+        if(response.status === 401 || response.status === 403){
+            status.textContent = "Authorised management access required.";
+            document.querySelector(".links").hidden = true;
+            return;
+        }
+
+        if(!response.ok) throw new Error("Request failed");
+
+        const data = await response.json();
+
+        function renderMetrics(object, prefix=""){
+            for(const [key,value] of Object.entries(object)){
+                const label = (prefix + " " + key).trim();
+
+                if(typeof value === "number"){
+                    const card = document.createElement("div");
+                    card.className = "card";
+
+                    const title = document.createElement("span");
+                    title.textContent = label.replace(/_/g," ")
+                        .replace(/\b\w/g,c=>c.toUpperCase());
+
+                    const number = document.createElement("strong");
+                    number.textContent = value.toLocaleString();
+
+                    card.append(title,number);
+                    metrics.append(card);
+
+                }else if(value && typeof value === "object"){
+                    renderMetrics(value,label);
+                }
+            }
+        }
+
+        renderMetrics(data);
+
+        status.textContent = metrics.children.length
+            ? "Operational records loaded successfully."
+            : "No numerical summary available.";
+
+    }catch(error){
+        status.textContent = "Unable to load management records.";
+    }
+}
+
+loadSummary();
+</script>
+
+</body>
+</html>

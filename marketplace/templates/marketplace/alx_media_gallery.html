@@ -1,0 +1,42 @@
+
+{% load static %}
+<style>
+.alx-media-gallery{
+background:#F8F6EF;
+color:#242424;
+padding:45px 6%;
+}
+.alx-media-gallery .media-label{
+color:#163B2B;
+font-weight:bold;
+font-size:12px;
+letter-spacing:2px;
+}
+.alx-media-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:24px;
+}
+.alx-media-card{
+background:white;
+border-top:4px solid #C5A45D;
+border-radius:12px;
+overflow:hidden;
+margin:0;
+}
+.alx-media-card img{
+width:100%;
+height:260px;
+object-fit:cover;
+display:block;
+}
+.alx-media-card figcaption{
+padding:18px;
+}
+.alx-media-card h3{
+color:#163B2B;
+margin:0 0 8px;
+}
+.alx-media-card small{color:#242424}
+</style>
+{% if request.path == '/' %}<section class="alx-media-gallery"><div class="media-label">AIF MEDIA LIBRARY</div><h2>Experience Our Farming Network</h2><div class="alx-media-grid"><figure class="alx-media-card"><img src="{% static 'marketplace/images/livestock/aif-pigs-group-806247.webp' %}" alt="Livestock Production" loading="lazy"><figcaption><h3>Livestock Production</h3><small>Ayanshola International Farms</small></figcaption></figure><figure class="alx-media-card"><img src="{% static 'marketplace/images/livestock/breeding/aif-sow-nursing-piglets-392728.webp' %}" alt="Breeding Management" loading="lazy"><figcaption><h3>Breeding Management</h3><small>Ayanshola International Farms</small></figcaption></figure><figure class="alx-media-card"><img src="{% static 'marketplace/images/livestock/weaners/aif-tagged-weaners-group-553080.webp' %}" alt="Weaner Management" loading="lazy"><figcaption><h3>Weaner Management</h3><small>Ayanshola International Farms</small></figcaption></figure></div></section>{% endif %}{% if request.path == '/livestock-marketplace/' %}<section class="alx-media-gallery"><div class="media-label">AIF MEDIA LIBRARY</div><h2>Livestock Production Gallery</h2><p>Farm showcase photographs. These are not specific animals advertised for sale.</p><div class="alx-media-grid"><figure class="alx-media-card"><img src="{% static 'marketplace/images/livestock/aif-pigs-group-806249.webp' %}" alt="Pig Production" loading="lazy"><figcaption><h3>Pig Production</h3><small>Ayanshola International Farms</small></figcaption></figure><figure class="alx-media-card"><img src="{% static 'marketplace/images/livestock/aif-tagged-pig-feeding-790479.webp' %}" alt="Livestock Feeding" loading="lazy"><figcaption><h3>Livestock Feeding</h3><small>Ayanshola International Farms</small></figcaption></figure><figure class="alx-media-card"><img src="{% static 'marketplace/images/livestock/poultry/aif-turkey-group-553071.webp' %}" alt="Poultry Production" loading="lazy"><figcaption><h3>Poultry Production</h3><small>Ayanshola International Farms</small></figcaption></figure></div></section>{% endif %}{% if request.path == '/register-farm/' %}<section class="alx-media-gallery"><div class="media-label">AIF MEDIA LIBRARY</div><h2>Farm Infrastructure and Management</h2><div class="alx-media-grid"><figure class="alx-media-card"><img src="{% static 'marketplace/images/farm-network/infrastructure/aif-livestock-pen-corridor-8451.webp' %}" alt="Livestock Housing" loading="lazy"><figcaption><h3>Livestock Housing</h3><small>Ayanshola International Farms</small></figcaption></figure><figure class="alx-media-card"><img src="{% static 'marketplace/images/livestock/aif-pigs-feeding-790478.webp' %}" alt="Feeding Operations" loading="lazy"><figcaption><h3>Feeding Operations</h3><small>Ayanshola International Farms</small></figcaption></figure><figure class="alx-media-card"><img src="{% static 'marketplace/images/livestock/breeding/aif-sow-with-piglets-392731.webp' %}" alt="Breeding Operations" loading="lazy"><figcaption><h3>Breeding Operations</h3><small>Ayanshola International Farms</small></figcaption></figure></div></section>{% endif %}{% if request.path == '/news/' %}<section class="alx-media-gallery"><div class="media-label">AIF MEDIA LIBRARY</div><h2>Agriculture Through Our Lens</h2><div class="alx-media-grid"><figure class="alx-media-card"><img src="{% static 'marketplace/images/news/animal-health/aif-livestock-health-preparation-01-751339.webp' %}" alt="Animal Health" loading="lazy"><figcaption><h3>Animal Health</h3><small>Ayanshola International Farms</small></figcaption></figure><figure class="alx-media-card"><img src="{% static 'marketplace/images/news/feed-nutrition/aif-dry-feed-basins-805671.webp' %}" alt="Feed and Nutrition" loading="lazy"><figcaption><h3>Feed and Nutrition</h3><small>Ayanshola International Farms</small></figcaption></figure><figure class="alx-media-card"><img src="{% static 'marketplace/images/news/environment/aif-waterside-greenery-10857.webp' %}" alt="Agriculture and Environment" loading="lazy"><figcaption><h3>Agriculture and Environment</h3><small>Ayanshola International Farms</small></figcaption></figure></div></section>{% endif %}

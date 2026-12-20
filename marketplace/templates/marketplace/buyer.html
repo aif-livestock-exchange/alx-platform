@@ -1,0 +1,19 @@
+﻿{% extends "marketplace/alx_base.html" %}
+{% block title %}Buyer Requests | ALX{% endblock %}
+{% block content %}
+<main class="panel">
+<h2>Livestock Purchasing Request</h2>
+{% if submitted %}
+<h3>Request received successfully.</h3>
+<p>Your request is pending AIF management review.</p>
+<a class="btn" href="/">Return Home</a>
+{% else %}
+<p>Tell us what livestock you need. This is a request, not a confirmed purchase.</p>
+<form method="post">
+{% csrf_token %}
+{{ form.as_p }}
+<button class="btn" type="submit">Submit Request</button>
+</form>
+{% endif %}
+</main>
+{% endblock %}

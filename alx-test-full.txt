@@ -1,0 +1,79 @@
+Found 18 test(s).
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: admin, auth, contenttypes, marketplace, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying marketplace.0001_initial... OK
+  Applying marketplace.0002_buyerrequest... OK
+  Applying marketplace.0003_livestockpricereport... OK
+  Applying marketplace.0004_alter_livestockpricereport_price_type... OK
+  Applying marketplace.0005_livestocklisting... OK
+  Applying marketplace.0006_livestocklisting_photo... OK
+  Applying marketplace.0007_buyerrequest_listing... OK
+  Applying marketplace.0008_buyerrequest_submitted_by_and_more... OK
+  Applying marketplace.0009_farm_submitted_by... OK
+  Applying marketplace.0010_newsarticle... OK
+  Applying marketplace.0011_newsarticle_cover_photo_newsarticle_photo_credit... OK
+  Applying marketplace.0012_newssource... OK
+  Applying marketplace.0013_alxmarketalert... OK
+  Applying marketplace.0014_alxemailverification... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+test_expired_alert_hidden (marketplace.test_alx_functional.ALXFunctionalTests.test_expired_alert_hidden) ... ok
+test_homepage (marketplace.test_alx_functional.ALXFunctionalTests.test_homepage) ... ok
+test_market_alerts_page (marketplace.test_alx_functional.ALXFunctionalTests.test_market_alerts_page) ... ok
+test_unpublished_alert_hidden (marketplace.test_alx_functional.ALXFunctionalTests.test_unpublished_alert_hidden) ... ok
+test_unverified_alert_hidden (marketplace.test_alx_functional.ALXFunctionalTests.test_unverified_alert_hidden) ... ok
+test_verified_alert_visibility (marketplace.test_alx_functional.ALXFunctionalTests.test_verified_alert_visibility) ... ok
+test_authenticated_dashboard (marketplace.test_alx_membership.ALXMembershipTests.test_authenticated_dashboard) ... ok
+test_email_verification (marketplace.test_alx_membership.ALXMembershipTests.test_email_verification) ... ok
+test_invalid_token (marketplace.test_alx_membership.ALXMembershipTests.test_invalid_token) ... ok
+test_login (marketplace.test_alx_membership.ALXMembershipTests.test_login) ... ok
+test_logout (marketplace.test_alx_membership.ALXMembershipTests.test_logout) ... ERROR
+test_private_dashboard (marketplace.test_alx_membership.ALXMembershipTests.test_private_dashboard) ... ok
+test_registration (marketplace.test_alx_membership.ALXMembershipTests.test_registration) ... ok
+test_verification_email (marketplace.test_alx_membership.ALXMembershipTests.test_verification_email) ... ok
+test_anonymous_management_access (marketplace.test_alx_security.ALXSecurityTests.test_anonymous_management_access) ... ok
+test_authorized_staff (marketplace.test_alx_security.ALXSecurityTests.test_authorized_staff) ... ok
+test_public_market_alerts (marketplace.test_alx_security.ALXSecurityTests.test_public_market_alerts) ... ok
+test_unauthorized_staff (marketplace.test_alx_security.ALXSecurityTests.test_unauthorized_staff) ... ok
+
+======================================================================
+ERROR: test_logout (marketplace.test_alx_membership.ALXMembershipTests.test_logout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HomePC\AIF-Workspace\AIF-Livestock-Exchange\marketplace\test_alx_membership.py", line 81, in test_logout
+    self.client.post(reverse("alx_account_logout"))
+                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HomePC\AIF-Workspace\AIF-Livestock-Exchange\.venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\HomePC\AIF-Workspace\AIF-Livestock-Exchange\.venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'alx_account_logout' not found. 'alx_account_logout' is not a valid view function or pattern name.
+
+----------------------------------------------------------------------
+Ran 18 tests in 6.860s
+
+FAILED (errors=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

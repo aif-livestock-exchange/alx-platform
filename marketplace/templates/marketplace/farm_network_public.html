@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm Network | ALX</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F8F6EF;color:#242424;font-family:Arial,sans-serif;line-height:1.7}
+header{background:#163B2B;color:white;padding:45px 6%;border-bottom:4px solid #C5A45D}
+header a{color:white;margin-right:20px;text-decoration:none}
+main{max-width:1200px;margin:auto;padding:30px}
+.card{background:white;border:1px solid #ddd;border-radius:12px;padding:25px;margin-bottom:20px}
+.founding{border:2px solid #C5A45D}
+h2,h3{color:#163B2B}
+.badge{background:#F3E8CC;color:#634A15;padding:8px 14px;border-radius:5px;font-weight:bold}
+.button{display:inline-block;background:#163B2B;color:white;padding:12px 20px;border-radius:6px;text-decoration:none;margin:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+</style>
+</head>
+<body>
+<header>
+<a href="/">AIF | ALX</a>
+<a href="/market-intelligence/">Market Intelligence</a>
+<a href="/news/">News</a>
+<h1>ALX Farm Network</h1>
+<p>Connecting agricultural businesses through structured participation and professional collaboration.</p>
+</header>
+
+<main>
+
+<section class="card founding">
+<span class="badge">FOUNDING FARM</span>
+<h2>Ayanshola International Farms</h2>
+<p>Kwara State, Nigeria</p>
+<p>Livestock Production | Farm Systems | Agricultural Development</p>
+{% if founding %}
+<p>Registration reference: ALX-F{{ founding.pk }}</p>
+<p>Verification status: {{ founding.status }}</p>
+{% else %}
+<p>Network registration being completed.</p>
+{% endif %}
+<a class="button" href="/news/">Explore AIF Publications</a>
+<a class="button" href="/partnerships/">Partnership Enquiries</a>
+</section>
+
+<h2>Verified Farm Directory</h2>
+
+<div class="grid">
+{% for farm in farms %}
+<section class="card">
+<h3>{{ farm.name }}</h3>
+<p>{{ farm.lga }}, {{ farm.state }}</p>
+<span class="badge">Verified Farm</span>
+</section>
+{% empty %}
+<section class="card">
+<h3>Our Network Is Growing</h3>
+<p>Additional farms will appear here following registration and management verification.</p>
+</section>
+{% endfor %}
+</div>
+
+<section class="card">
+<h2>Join the ALX Farm Network</h2>
+<p>Explore livestock sales opportunities, market information and agricultural business collaboration.</p>
+<a class="button" href="/register-farm/">Register Your Farm</a>
+<a class="button" href="/partnerships/">Apply for Partnership</a>
+</section>
+
+</main>
+</body>
+</html>

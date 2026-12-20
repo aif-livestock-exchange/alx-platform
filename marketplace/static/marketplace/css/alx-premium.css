@@ -1,0 +1,77 @@
+﻿:root {
+    --alx-green: #163B2B;
+    --alx-gold: #C5A45D;
+    --alx-ivory: #F8F6EF;
+    --alx-charcoal: #242424;
+}
+
+body {
+    color: var(--alx-charcoal);
+    font-family: "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 4.5vw, 3.8rem);
+    line-height: 1.15;
+}
+
+.hero p {
+    line-height: 1.75;
+    max-width: 720px;
+}
+
+.card, .service-card {
+    border: 1px solid rgba(22,59,43,.12);
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(22,59,43,.06);
+    transition: box-shadow .2s ease;
+}
+
+.card:hover, .service-card:hover {
+    box-shadow: 0 10px 24px rgba(22,59,43,.12);
+}
+
+.btn-primary {
+    background-color: var(--alx-green);
+    border-color: var(--alx-green);
+    color: white;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: #102D20;
+    border-color: #102D20;
+    color: white;
+}
+
+a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--alx-gold);
+    outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .hero img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card, .service-card {
+        transition: none;
+    }
+}

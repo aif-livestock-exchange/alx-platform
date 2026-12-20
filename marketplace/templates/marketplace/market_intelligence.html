@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALX Market Intelligence</title>
+<style>
+body{margin:0;background:#f4f6f5;font-family:Arial;color:#18382e}
+header{background:#10392c;color:white;padding:30px}
+main{max-width:1200px;margin:auto;padding:25px}
+table{width:100%;border-collapse:collapse;background:white}
+th,td{text-align:left;padding:16px;border-bottom:1px solid #ddd}
+th{background:#10392c;color:white}
+a{color:#bd984e}
+.table-wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+<a href="/">ALX HOME</a>
+<h1>ALX Market Intelligence</h1>
+<p>Verified Livestock Market Prices</p>
+</header>
+<main>
+<h2>National Livestock Price Report</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Livestock</th><th>State</th><th>Market</th><th>Price</th><th>Unit</th><th>Price Type</th><th>Date</th></tr>
+{% for r in reports %}
+<tr><td>{{ r.livestock }}</td><td>{{ r.state }}</td><td>{{ r.market }}</td><td>&#8358;{{ r.price }}</td><td>{{ r.get_basis_display }}</td><td>{{ r.get_price_type_display }}</td><td>{{ r.report_date }}</td></tr>
+{% empty %}
+<tr><td colspan="7">Awaiting verified market reports.</td></tr>
+{% endfor %}
+</table>
+</div>
+</main>
+</body>
+</html>

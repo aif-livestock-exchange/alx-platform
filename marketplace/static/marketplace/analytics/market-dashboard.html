@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALX | Market Price Intelligence</title>
+
+<style>
+* {box-sizing:border-box}
+body {
+    margin:0;
+    background:#F8F6EF;
+    color:#242424;
+    font-family:Arial,sans-serif;
+}
+header {
+    background:#163B2B;
+    color:white;
+    padding:35px 6%;
+    border-bottom:4px solid #C5A45D;
+}
+main {max-width:1200px;margin:auto;padding:25px}
+.card {
+    background:white;
+    padding:25px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    margin-bottom:20px;
+    overflow-x:auto;
+}
+h2 {color:#163B2B}
+.metric {
+    font-size:36px;
+    font-weight:bold;
+    color:#163B2B;
+}
+canvas {width:100%;height:auto}
+table {width:100%;border-collapse:collapse}
+th,td {padding:12px;text-align:left;border-bottom:1px solid #ddd}
+th {background:#163B2B;color:white}
+select {padding:12px;max-width:100%;margin-bottom:15px}
+a {color:#163B2B}
+</style>
+</head>
+
+<body>
+
+<header>
+<small>AIF LIVESTOCK EXCHANGE</small>
+<h1>Market Price Intelligence</h1>
+<p>Verified livestock market data and regional price analysis.</p>
+</header>
+
+<main>
+
+<p><a href="/market-intelligence/">Return to Intelligence Centre</a></p>
+
+<div class="card">
+<h2>Verified Price Reports</h2>
+<div class="metric" id="total">Loading...</div>
+</div>
+
+<div class="card">
+<h2>Historical Price Movement</h2>
+<select id="category"></select>
+<p id="message" role="status"></p>
+<canvas id="trend"></canvas>
+</div>
+
+<div class="card">
+<h2>Regional Price Comparison</h2>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Livestock</th>
+<th>Grade</th>
+<th>Average Price/kg</th>
+<th>Reports</th>
+</tr>
+</thead>
+<tbody id="regions"></tbody>
+</table>
+</div>
+
+</main>
+
+<script src="/static/marketplace/js/alx-charts.js"></script>
+
+<script>
+const money = value => new Intl.NumberFormat("en-NG", {
+    style:"currency",
+    currency:"NGN"
+}).format(Number(value));
+
+async function loadAnalytics() {
+    const message = document.getElementById("message");
+
+    try {
+        const response = await fetch("/api/market-analytics/");
+
+        if (!response.ok) {
+            throw new Error("API unavailable");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("total").textContent =
+            data.total_reports;
+
+        const selector = document.getElementById("category");
+        const groups = new Map();
+
+        data.trends.forEach(row => {
+            const key = row.livestock + " | " + row.grade;
+
+            if (!groups.has(key)) groups.set(key, []);
+            groups.get(key).push(row);
+        });
+
+        groups.forEach((rows,key) => {
+            const option = document.createElement("option");
+            option.value = key;
+            option.textContent = key;
+            selector.appendChild(option);
+        });
+
+        function draw() {
+            const rows = groups.get(selector.value) || [];
+
+            if (!rows.length) {
+                message.textContent = "No verified price records available.";
+                return;
+            }
+
+            message.textContent = rows.length < 2
+                ? "More verified reports are needed to establish a trend."
+                : "Average verified completed prices per kilogram.";
+
+            if (!window.ALXCharts) {
+                message.textContent = "Chart engine unavailable.";
+                return;
+            }
+
+            ALXCharts.line(
+                document.getElementById("trend"),
+                rows.map(r => r.report_date || r.day),
+                rows.map(r => Number(r.average_price))
+            );
+        }
+
+        selector.addEventListener("change", draw);
+        draw();
+
+        const table = document.getElementById("regions");
+
+        data.regions.forEach(row => {
+            const tr = document.createElement("tr");
+
+            [
+                row.state,
+                row.livestock,
+                row.grade,
+                money(row.average_price),
+                row.reports
+            ].forEach(value => {
+                const td = document.createElement("td");
+                td.textContent = value;
+                tr.appendChild(td);
+            });
+
+            table.appendChild(tr);
+        });
+
+    } catch(error) {
+        message.textContent = error.message;
+        document.getElementById("total").textContent = "Unavailable";
+    }
+}
+
+loadAnalytics();
+</script>
+
+</body>
+</html>

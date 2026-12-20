@@ -1,0 +1,10 @@
+﻿ALX PRODUCTION INFRASTRUCTURE
+
+Application: Django
+Database: PostgreSQL (planned)
+Environment: Production
+Deployment status: Pending
+Public access: Not authorised
+Live news automation: Excluded
+Private investor portfolio: Unresolved
+Pilot launch: Pending approval

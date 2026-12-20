@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}AIF Livestock Exchange{% endblock %}</title>
+<style>
+:root{
+--green:#163B2B;
+--gold:#C5A45D;
+--cream:#F8F6EF;
+--charcoal:#242424;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--charcoal);font-family:Arial,sans-serif}
+nav{background:var(--green);padding:20px 5%;border-bottom:3px solid var(--gold)}
+.brand{display:block;color:var(--gold);font-size:28px;font-weight:bold;text-decoration:none}
+.brand-sub{color:white;font-size:12px;letter-spacing:2px;margin:6px 0 20px}
+.navlinks{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.navlinks a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
+.navlinks .report{background:var(--gold);color:var(--green);padding:12px;border-radius:5px}
+.hero{background:var(--green);color:white;padding:70px 6%}
+.eyebrow{color:var(--gold);letter-spacing:2px;font-size:13px;font-weight:bold}
+h1{font-size:clamp(32px,5vw,56px);margin:20px 0}
+h2{color:var(--green)}
+p{line-height:1.7}
+.hero p{max-width:750px}
+.btn,.button,button{display:inline-block;background:var(--green);color:white;padding:14px 22px;border-radius:6px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;margin:8px 0}
+.hero .btn{background:var(--gold);color:var(--green)}
+.hero .outline{background:transparent;color:white;border:1px solid var(--gold)}
+.section{padding:40px 6%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card,.panel,.alx-page section{background:white;border:1px solid #ddd;border-top:4px solid var(--gold);border-radius:10px;padding:25px;margin-bottom:24px}
+.badge{display:inline-block;background:var(--cream);color:var(--green);padding:8px;font-size:12px;font-weight:bold}
+.panel{max-width:680px;margin:30px auto}
+.alx-page{max-width:1250px;margin:auto;padding:30px 5%}
+.alx-page .panel{max-width:none;margin:0}
+.alx-page a{color:var(--green)}
+.alx-page a.button{color:white}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.metric{background:var(--cream);padding:18px;margin:12px 0;border-left:4px solid var(--gold)}
+.metric strong{display:block;font-size:24px;color:var(--green);margin-top:8px}
+.price{color:var(--green);font-weight:bold;font-size:22px}
+label{display:block;font-weight:bold;margin-bottom:7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #bbb;border-radius:5px}
+.errorlist{font-weight:bold;border-left:3px solid var(--gold)}
+.success{background:var(--cream);padding:15px;border-left:4px solid var(--green)}
+.table-wrap,.alx-page section{overflow-x:auto}
+table{width:100%;background:white;border-collapse:collapse}
+th,td{padding:14px;border-bottom:1px solid #ddd;text-align:left}
+th{background:var(--green);color:white}
+footer{background:var(--green);color:white;padding:35px 6%;border-top:3px solid var(--gold);font-size:14px}
+footer a{color:var(--gold)}
+@media(max-width:800px){
+.layout{grid-template-columns:1fr}
+.navlinks{gap:14px}
+.hero{padding:45px 6%}
+.panel{margin:15px}
+.alx-page{padding:20px}
+}
+</style>
+
+<!-- ALX VISUAL REFINEMENT -->
+<style>
+body {
+    -webkit-font-smoothing: antialiased;
+}
+img {
+    max-width: 100%;
+    height: auto;
+}
+button, input, select, textarea {
+    font: inherit;
+}
+a:focus-visible, button:focus-visible,
+input:focus-visible, select:focus-visible {
+    outline: 3px solid #C5A45D;
+    outline-offset: 4px;
+}
+@media (max-width: 768px) {
+    h1 {
+        overflow-wrap: anywhere;
+    }
+    nav a {
+        overflow-wrap: anywhere;
+    }
+    input, select, textarea {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+
+
+<style>
+#alx-mobile-toggle {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    #alx-mobile-toggle {
+        display: block;
+        background: #163B2B;
+        color: #F8F6EF;
+        border: 1px solid #C5A45D;
+        border-radius: 7px;
+        padding: 12px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        margin: 10px 0;
+        min-height: 44px;
+    }
+
+    #alx-main-navigation {
+        display: none !important;
+    }
+
+    #alx-main-navigation.alx-menu-open {
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        width: 100%;
+        padding: 12px;
+    }
+
+    #alx-main-navigation a {
+        display: block;
+        padding: 10px 12px;
+    }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const button = document.getElementById("alx-mobile-toggle");
+    const nav = document.getElementById("alx-main-navigation");
+
+    if (!button || !nav) return;
+
+    function setMenu(open) {
+        nav.classList.toggle("alx-menu-open", open);
+        button.setAttribute("aria-expanded", String(open));
+        button.textContent = open ? "Close Menu" : "\u2630 Menu";
+    }
+
+    button.addEventListener("click", function () {
+        setMenu(button.getAttribute("aria-expanded") !== "true");
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" &&
+            button.getAttribute("aria-expanded") === "true") {
+            setMenu(false);
+            button.focus();
+        }
+    });
+});
+</script>
+
+
+<!-- ALX-D14-MOBILE -->
+<style>
+#alx-responsive-toggle {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    #alx-responsive-toggle {
+        display: block;
+        background: #163B2B;
+        color: #FFFFFF;
+        border: 1px solid #C5A45D;
+        border-radius: 8px;
+        padding: 12px 18px;
+        font-size: 15px;
+        cursor: pointer;
+        margin: 10px 0;
+    }
+
+    nav[aria-label="Main navigation"] {
+        display: none !important;
+    }
+
+    nav[aria-label="Main navigation"].alx-responsive-open {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px;
+    }
+
+    nav[aria-label="Main navigation"] a {
+        padding: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    #alx-mobile-toggle {
+        display: none !important;
+    }
+
+    img, video {
+        max-width: 100%;
+        height: auto;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<button type="button"
+        id="alx-mobile-toggle"
+        aria-controls="alx-main-navigation"
+        aria-expanded="false">
+    &#9776; Menu
+</button>
+<nav id="alx-main-navigation" aria-label="Main navigation">
+<a class="brand" href="/">AIF | ALX</a>
+<div class="brand-sub">AIF LIVESTOCK EXCHANGE</div>
+<div class="navlinks">
+{% if request.user.is_authenticated %}
+<a href="/account/dashboard/">My Account</a>
+{% else %}
+<a href="/account/login/">Sign In</a>
+<a href="/account/register/">Create Account</a>
+{% endif %}
+
+<a href="/">Home</a>
+<a href="/livestock-marketplace/">Marketplace</a>
+<a href="/register-farm/">Farm Network</a>
+<a href="/buyer-request/">Buyer Requests</a>
+<a href="/market-intelligence/">Market Intelligence</a>
+<a href="/price-index/">Price Index</a>
+<a href="/news/">News &amp; Insights</a>
+<a href="/profitability/">Profitability</a>
+<a class="report" href="/report-price/">Report Market Price</a>
+</div>
+<a href="/market-alerts/">Market Alerts</a>
+<!-- ALX MEMBER NAVIGATION -->
+{% if request.user.is_authenticated %}
+<a href="{% url 'alx_account_dashboard' %}">My Account</a>
+{% else %}
+<a href="{% url 'alx_account_login' %}">Sign In</a>
+<a href="{% url 'alx_account_register' %}">Join ALX</a>
+{% endif %}
+</nav>
+
+{% block content %}{% endblock %}
+
+{% if request.path != '/' %}{% include "marketplace/alx_media_gallery.html" %}{% endif %}
+<footer>
+<strong>AYANSHOLA INTERNATIONAL FARMS</strong>
+<p>Livestock Trading | Agricultural Networking | Market Intelligence</p>
+<p>2026 AIF Livestock Exchange. Local development prototype.</p>
+<a href="/management-dashboard/">Management Dashboard</a>
+</footer>
+
+<!-- ALX-CORPORATE-V3 -->
+<style>
+.alx-premium-header {
+    background: #163B2B !important;
+    border-bottom: 2px solid #C5A45D;
+}
+.alx-premium-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+.alx-premium-nav a {
+    color: #F8F6EF !important;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 12px;
+    text-decoration: none !important;
+    border-radius: 6px;
+    transition: background .2s ease;
+}
+.alx-premium-nav a:hover,
+.alx-premium-nav a:focus-visible {
+    background: #C5A45D !important;
+    color: #163B2B !important;
+}
+.alx-premium-nav a.alx-gold-action {
+    background: #C5A45D !important;
+    color: #163B2B !important;
+}
+.alx-corporate-footer {
+    background: #10291F;
+    color: #F8F6EF;
+    padding: 48px 6% 24px;
+    border-top: 3px solid #C5A45D;
+}
+.alx-footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    max-width: 1320px;
+    margin: auto;
+}
+.alx-corporate-footer h2,
+.alx-corporate-footer h3 {
+    color: #C5A45D;
+}
+.alx-corporate-footer p {
+    line-height: 1.8;
+    max-width: 550px;
+}
+.alx-corporate-footer a {
+    display: block;
+    margin: 12px 0;
+    color: #F8F6EF;
+    text-decoration: none;
+}
+.alx-corporate-footer a:hover {
+    text-decoration: underline;
+}
+.alx-footer-bottom {
+    max-width: 1320px;
+    margin: 32px auto 0;
+    border-top: 1px solid #ffffff30;
+    padding-top: 20px;
+    font-size: 13px;
+}
+@media(max-width: 700px) {
+    .alx-premium-nav {
+        gap: 4px;
+    }
+    .alx-premium-nav a {
+        font-size: 12px;
+        padding: 8px;
+    }
+    .alx-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+</style>
+
+<script>
+(function(){
+    const header = document.querySelector('header');
+    const nav = header?.querySelector('nav')
+        || document.querySelector('nav');
+
+    if(header) {
+        header.classList.add('alx-premium-header');
+    }
+
+    if(nav) {
+        nav.classList.add('alx-premium-nav');
+        const seen = new Set();
+
+        nav.querySelectorAll('a[href]').forEach(a => {
+            if(!a.getClientRects().length) return;
+
+            const label = a.textContent.trim().replace(/\s+/g,' ');
+            const key = label.toLowerCase() + '|' + a.href;
+
+            if(seen.has(key)) {
+                a.style.display = 'none';
+            } else {
+                seen.add(key);
+            }
+
+            if(label.toLowerCase().includes('report market price')) {
+                a.classList.add('alx-gold-action');
+            }
+        });
+    }
+
+    if(!document.querySelector('footer')) {
+        const footer = document.createElement('footer');
+        footer.className = 'alx-corporate-footer';
+
+        footer.innerHTML = `
+          <div class="alx-footer-grid">
+            <div>
+              <h2>AIF | ALX</h2>
+              <h3>AIF Livestock Exchange</h3>
+              <p>A dedicated agricultural exchange supporting
+              livestock trade, farm networking and informed
+              agricultural decisions.</p>
+              <p>Developed by Ayanshola International Farms.</p>
+            </div>
+            <div>
+              <h3>Explore ALX</h3>
+              <div class="alx-footer-links"></div>
+            </div>
+          </div>
+          <div class="alx-footer-bottom">
+            &copy; ${new Date().getFullYear()}
+            Ayanshola International Farms.
+            All rights reserved.
+          </div>`;
+
+        const links = footer.querySelector('.alx-footer-links');
+        const wanted = ['home','marketplace','farm network',
+                        'market intelligence','news & insights'];
+
+        const added = new Set();
+
+        if(nav) {
+            nav.querySelectorAll('a[href]').forEach(a => {
+                const name = a.textContent.trim().toLowerCase();
+                if(wanted.includes(name) && !added.has(name)) {
+                    const link = document.createElement('a');
+                    link.href = a.href;
+                    link.textContent = a.textContent.trim();
+                    links.appendChild(link);
+                    added.add(name);
+                }
+            });
+        }
+
+        document.body.appendChild(footer);
+    }
+})();
+</script>
+
+<!-- ALX-INTERNAL-DESIGN-V4 -->
+<style>
+body.alx-inner {
+    background: #F8F6EF;
+    color: #242424;
+}
+.alx-inner h1 {
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #163B2B;
+}
+.alx-inner main h2 {
+    color: #163B2B;
+    font-weight: 750;
+}
+.alx-inner main {
+    max-width: 1400px;
+    margin-inline: auto;
+}
+.alx-inner .card,
+.alx-inner .listing-card,
+.alx-inner .farm-card,
+.alx-inner .news-card,
+.alx-inner .article-card {
+    background: #FFFFFF;
+    border: 1px solid #E3DED2;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(22,59,43,.07);
+    transition: box-shadow .2s ease;
+}
+.alx-inner .card:hover,
+.alx-inner .listing-card:hover,
+.alx-inner .farm-card:hover,
+.alx-inner .news-card:hover {
+    box-shadow: 0 12px 30px rgba(22,59,43,.12);
+}
+.alx-inner .card img,
+.alx-inner .listing-card img,
+.alx-inner .farm-card img,
+.alx-inner .news-card img,
+.alx-inner .article-card img {
+    max-width: 100%;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+.alx-inner input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]),
+.alx-inner select,
+.alx-inner textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 12px;
+    border: 1px solid #D7D2C6;
+    border-radius: 8px;
+    background: white;
+    color: #242424;
+}
+.alx-inner input:focus,
+.alx-inner select:focus,
+.alx-inner textarea:focus {
+    outline: 2px solid #C5A45D;
+    outline-offset: 2px;
+}
+.alx-inner main button[type=submit],
+.alx-inner main input[type=submit],
+.alx-inner .btn-primary {
+    background: #163B2B;
+    color: #F8F6EF;
+    border: 1px solid #163B2B;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.alx-inner main button[type=submit]:hover {
+    background: #244F3A;
+}
+.alx-inner table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+.alx-inner th {
+    background: #163B2B;
+    color: #F8F6EF;
+    padding: 14px;
+    text-align: left;
+}
+.alx-inner td {
+    padding: 14px;
+    border-bottom: 1px solid #E5E0D5;
+}
+.alx-inner tbody tr:hover {
+    background: #F8F6EF;
+}
+.alx-table-scroll {
+    overflow-x: auto;
+    border-radius: 10px;
+    max-width: 100%;
+}
+.alx-page-label {
+    display: inline-block;
+    color: #806329;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+@media(max-width: 700px) {
+    .alx-inner main {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .alx-inner td,
+    .alx-inner th {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
+</style>
+
+<script>
+(function() {
+    const path = location.pathname.toLowerCase();
+
+    if(path === "/" || path.startsWith("/admin/")) return;
+
+    document.body.classList.add("alx-inner");
+
+    document.querySelectorAll("main table").forEach(table => {
+        if(table.parentElement.classList.contains("alx-table-scroll")) return;
+        const wrapper = document.createElement("div");
+        wrapper.className = "alx-table-scroll";
+        table.before(wrapper);
+        wrapper.appendChild(table);
+    });
+
+    const heading = document.querySelector("main h1");
+
+    if(heading && !document.querySelector(".alx-page-label")) {
+        const label = document.createElement("span");
+        label.className = "alx-page-label";
+        label.textContent = "AIF | ALX AGRICULTURAL NETWORK";
+        heading.before(label);
+    }
+})();
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const nav = document.querySelector(
+        'nav[aria-label="Main navigation"]'
+    );
+
+    if (!nav) return;
+
+    if (!nav.id) nav.id = "alx-responsive-navigation";
+
+    const button = document.createElement("button");
+
+    button.id = "alx-responsive-toggle";
+    button.type = "button";
+    button.textContent = "Menu";
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", nav.id);
+
+    nav.before(button);
+
+    function closeMenu() {
+        nav.classList.remove("alx-responsive-open");
+        button.setAttribute("aria-expanded", "false");
+        button.textContent = "Menu";
+    }
+
+    button.addEventListener("click", function () {
+        const open = nav.classList.toggle("alx-responsive-open");
+        button.setAttribute("aria-expanded", String(open));
+        button.textContent = open ? "Close Menu" : "Menu";
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" &&
+            nav.classList.contains("alx-responsive-open")) {
+            closeMenu();
+            button.focus();
+        }
+    });
+});
+</script>
+
+</body>
+</html>

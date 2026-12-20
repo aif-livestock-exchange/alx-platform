@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm Partnerships | ALX</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F8F6EF;color:#242424;font-family:Arial,sans-serif;line-height:1.6}
+header{background:#163B2B;color:white;padding:22px 6%}
+header a{color:white;text-decoration:none;font-weight:bold}
+.hero{background:#163B2B;color:white;padding:50px 6%;border-bottom:4px solid #C5A45D}
+.hero h1{font-size:clamp(32px,5vw,49px);line-height:1.15;margin:0 0 15px}
+.hero p{max-width:680px;color:#e3ece5}
+main{max-width:850px;margin:35px auto;padding:0 20px}
+.card{background:white;border-radius:12px;padding:30px;border:1px solid #ddd}
+label{display:block;font-weight:bold;margin-bottom:5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #aaa;border-radius:5px;font:inherit}
+input[type=checkbox]{width:auto}
+button,.button{background:#163B2B;color:white;padding:13px 24px;border:0;border-radius:5px;font:inherit;text-decoration:none;cursor:pointer}
+.errorlist{color:#a52a2a}
+small{color:#555}
+footer{text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<header><a href="/">AIF LIVESTOCK EXCHANGE</a></header>
+<section class="hero">
+<h1>Build Stronger Farm Partnerships.</h1>
+<p>Connect with ALX to explore livestock sales networks, market intelligence and commercial collaboration.</p>
+</section>
+<main>
+<div class="card">
+{% if submitted %}
+<h2>Application Received</h2>
+<p>Your partnership application has been submitted for review.</p>
+<a class="button" href="/">Return to Homepage</a>
+{% else %}
+<h2>Partnership Application</h2>
+<form method="post">
+{% csrf_token %}
+{{ form.as_p }}
+<p><small>Your information will be used to review your application and contact you. Applications are subject to approval.</small></p>
+<button type="submit">Submit Partnership Application</button>
+</form>
+{% endif %}
+</div>
+</main>
+<footer>AIF Livestock Exchange | Farm Network Operations</footer>
+</body>
+</html>

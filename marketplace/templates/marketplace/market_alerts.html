@@ -1,0 +1,31 @@
+
+{% extends "marketplace/alx_base.html" %}
+
+{% block content %}
+<section style="max-width:1150px;margin:40px auto;padding:24px;">
+
+<div style="background:#163B2B;color:white;padding:32px;border-radius:12px;">
+    <small style="color:#C5A45D;">ALX INTELLIGENCE HUB</small>
+    <h1>Agricultural Market Alerts</h1>
+    <p>Verified market updates, livestock opportunities and agricultural intelligence.</p>
+</div>
+
+{% for alert in alerts %}
+<article style="background:#F8F6EF;border-left:4px solid #C5A45D;padding:24px;margin-top:20px;border-radius:8px;color:#242424;">
+    <small>{{ alert.get_category_display }} | {{ alert.get_priority_display }}</small>
+    <h2>{{ alert.title }}</h2>
+    <p>{{ alert.description|linebreaksbr }}</p>
+    <p>{{ alert.location }} | {{ alert.created_at|date:"d M Y" }}</p>
+    {% if alert.source_url %}
+    <a href="{{ alert.source_url }}" target="_blank" rel="noopener noreferrer">View official source</a>
+    {% endif %}
+</article>
+{% empty %}
+<div style="padding:30px;text-align:center;">
+    <h3>No active market alerts</h3>
+    <p>Verified agricultural updates will appear here.</p>
+</div>
+{% endfor %}
+
+</section>
+{% endblock %}

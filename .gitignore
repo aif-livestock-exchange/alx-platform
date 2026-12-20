@@ -1,0 +1,85 @@
+
+# ALX Deployment Protection
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.sqlite3
+*.sqlite3-*
+*.bak
+.env
+.env.*
+!.env.production.example
+*.key
+*.pem
+media/
+staticfiles/
+ALX-Backups/
+
+# ALX PRIVATE DATA PROTECTION
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Databases
+*.sqlite3
+*.sqlite3-*
+*.db
+*.sql
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials/
+
+# Private records and backups
+media/
+backups/
+alx_data/
+*.bak
+*.backup
+*.log
+*.zip
+*.pdf
+*.xlsx
+*.csv
+
+# Generated files
+staticfiles/
+
+# Local development
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+.alx-secret-key
+
+# Internal AIF operational files
+ALX-*-review.txt
+register_aif.py
+
+# Final ALX repository protection
+.alx-backups/
+*.bak*
+*.before-*
+/*.txt
+!/requirements.txt
+!/requirements-production.txt
+!/requirements-deployment.txt
+marketplace/static/marketplace/images/*.html
+/finish_*.py
+/upgrade_*.py
+/alx_repair_*.py
+/install_alx_news.py
+/register_aif.py
+
+.alx-backups/
+
+*.before-*
+*.bak*

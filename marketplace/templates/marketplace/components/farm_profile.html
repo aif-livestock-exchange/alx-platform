@@ -1,0 +1,33 @@
+﻿<article class="alx-farm-profile">
+
+    <div class="alx-farm-label">ALX FARM NETWORK</div>
+
+    <h2>{{ farm.name }}</h2>
+
+    {% include "marketplace/components/farm_badge.html" %}
+
+    <div class="alx-farm-details">
+
+        <div>
+            <small>LOCATION</small>
+            <strong>{{ farm.lga }}, {{ farm.state }}</strong>
+        </div>
+
+        <div>
+            <small>DECLARED FARM CAPACITY</small>
+            <strong>{{ farm.capacity|default:"Not specified" }}</strong>
+        </div>
+
+        <div>
+            <small>NETWORK MEMBERSHIP</small>
+            <strong>ALX Farm Network</strong>
+        </div>
+
+        <div>
+            <small>REGISTERED SINCE</small>
+            <strong>{{ farm.registered_at|date:"F Y" }}</strong>
+        </div>
+
+    </div>
+
+</article>

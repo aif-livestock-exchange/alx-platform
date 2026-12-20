@@ -1,0 +1,32 @@
+﻿AIF LIVESTOCK EXCHANGE
+PRODUCTION DEPLOYMENT PROCEDURE
+
+1. Provision approved hosting infrastructure.
+2. Configure a supported Python environment.
+3. Install approved application dependencies.
+4. Configure PostgreSQL database.
+5. Configure persistent media storage.
+6. Set production environment variables.
+7. Restore and verify existing database records.
+8. Apply database migrations.
+9. Collect static files.
+10. Configure Gunicorn application server.
+11. Configure HTTPS and domain routing.
+12. Verify administrator access restrictions.
+13. Verify investor account isolation.
+14. Test farmer and buyer workflows.
+15. Configure automated encrypted backups.
+16. Conduct controlled pilot testing.
+17. Obtain management release approval.
+
+RELEASE RESTRICTIONS
+
+No public deployment without security approval.
+No exposure of private investor records.
+No development server in production.
+No hardcoded production credentials.
+No live news automation.
+No unverified market benchmarks.
+No livestock release without confirmed payment.
+
+RELEASE STATUS: HOLD

@@ -1,0 +1,491 @@
+﻿=== URL CONFIGURATION ===
+"""
+URL configuration for config project.
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/5.2/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+from django.contrib import admin
+from django.urls import path
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+]
+
+admin.site.site_header = 'AIF Livestock Exchange'
+admin.site.site_title = 'ALX Command Center'
+admin.site.index_title = 'Sales and Network Operations'
+
+from django.views.generic import TemplateView
+urlpatterns.insert(0, path('', TemplateView.as_view(template_name='marketplace/alx_home.html'), name='alx_home'))
+
+from marketplace.registration import register_farm
+urlpatterns.insert(0, path('register-farm/', register_farm, name='register_farm'))
+
+from marketplace.buyer_portal import buyer_request
+urlpatterns.insert(0, path('buyer-request/', buyer_request, name='alx_buyer_request'))
+
+from django.urls import path
+from marketplace.market_intelligence import market_intelligence
+urlpatterns += [path("market-intelligence/", market_intelligence)]
+
+from django.urls import path
+from marketplace.profitability import profitability_calculator
+urlpatterns += [path("profitability/", profitability_calculator)]
+
+from marketplace.price_index import livestock_price_index
+from django.urls import path
+urlpatterns += [path("price-index/", livestock_price_index)]
+
+from django.urls import path as alx_path
+from marketplace.alx_price_report import report_price
+urlpatterns = [*urlpatterns, alx_path('report-price/', report_price, name='alx_report_price')]
+
+
+from django.urls import path as alx_market_path
+from marketplace.livestock_marketplace import livestock_marketplace
+urlpatterns = [*urlpatterns, alx_market_path(
+    "livestock-marketplace/",
+    livestock_marketplace,
+    name="alx_livestock_marketplace"
+)]
+
+
+from django.urls import path as alx_photo_path
+from marketplace.listing_photos import listing_photo
+urlpatterns = [*urlpatterns, alx_photo_path(
+    "listing-photo/<int:pk>/",
+    listing_photo,
+    name="alx_listing_photo"
+)]
+
+
+from django.urls import path as alx_enquiry_path
+from marketplace.listing_enquiries import listing_enquiry
+urlpatterns = [*urlpatterns, alx_enquiry_path(
+    "listing-enquiry/<int:pk>/",
+    listing_enquiry,
+    name="alx_listing_enquiry"
+)]
+
+
+from django.urls import path as alx_dashboard_path
+from marketplace.management_dashboard import management_dashboard
+
+urlpatterns = [*urlpatterns, alx_dashboard_path(
+    "management-dashboard/",
+    management_dashboard,
+    name="alx_management_dashboard"
+)]
+
+
+from django.contrib.auth.views import LoginView, LogoutView
+from django.urls import path as account_path
+from marketplace.alx_accounts import signup, account_dashboard
+
+urlpatterns = [*urlpatterns,
+    account_path(
+        "account/register/", signup, name="alx_register"
+    ),
+    account_path(
+        "account/login/",
+        LoginView.as_view(
+            template_name="marketplace/account_access.html",
+            extra_context={"heading": "Sign In to ALX"},
+            next_page="/account/dashboard/"
+        ),
+        name="alx_login"
+    ),
+    account_path(
+        "account/dashboard/", account_dashboard,
+        name="alx_account_dashboard"
+    ),
+    account_path(
+        "account/logout/",
+        LogoutView.as_view(next_page="/"),
+        name="alx_logout"
+    )
+]
+
+
+from django.urls import path as alx_news_path
+from marketplace.alx_news import news_centre, news_article
+
+urlpatterns = [*urlpatterns,
+    alx_news_path("news/", news_centre, name="alx_news"),
+    alx_news_path("news/<slug:slug>/", news_article, name="alx_news_article")
+]
+
+
+from marketplace.alx_news import news_cover
+
+urlpatterns = [*urlpatterns, alx_news_path(
+    "news-cover/<int:pk>/",
+    news_cover,
+    name="alx_news_cover"
+)]
+
+
+from django.urls import path
+from marketplace.alx_alerts import market_alerts
+
+urlpatterns.insert(0, path(
+    "market-alerts/",
+    market_alerts,
+    name="alx_market_alerts"
+))
+
+
+from marketplace.alx_management import market_oversight
+from django.urls import path
+
+urlpatterns.insert(0, path(
+    "management/market-oversight/",
+    market_oversight,
+    name="alx_market_oversight"
+))
+
+
+from marketplace.alx_verification_views import (
+    request_verification,
+    confirm_verification,
+)
+
+urlpatterns += [
+    path(
+        "account/verify-email/",
+        request_verification,
+        name="alx_request_verification"
+    ),
+    path(
+        "account/verify-email/<str:token>/",
+        confirm_verification,
+        name="alx_verify_email"
+    ),
+]
+
+
+from marketplace.alx_accounts import register_account, ALXLoginView
+
+urlpatterns += [
+    path("account/register/", register_account,
+         name="alx_account_register"),
+    path("account/login/", ALXLoginView.as_view(),
+         name="alx_account_login"),
+]
+
+# ALX membership logout
+from django.contrib.auth.views import LogoutView
+from django.urls import path
+
+urlpatterns = [
+    path(
+        "account/logout/",
+        LogoutView.as_view(next_page="/account/login/"),
+        name="alx_account_logout",
+    ),
+] + list(urlpatterns)
+
+from django.urls import path as partnership_path, include as partnership_include
+urlpatterns = [*urlpatterns, partnership_path("partnerships/", partnership_include("alx_partnerships.urls"))]
+=== MARKETPLACE MODELS ===
+from django.conf import settings as alx_settings
+from django.db import models
+
+class Farm(models.Model):
+    submitted_by = models.ForeignKey(
+        alx_settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True, blank=True,
+        related_name="+"
+    )
+
+    name = models.CharField(max_length=150)
+    owner = models.CharField(max_length=150)
+    phone = models.CharField(max_length=25)
+    state = models.CharField(max_length=100, default="Kwara")
+    lga = models.CharField(max_length=100)
+    capacity = models.PositiveIntegerField(default=0)
+    pfan_member = models.BooleanField(default=False)
+    status = models.CharField(max_length=20, choices=[
+        ("Pending", "Pending"),
+        ("Verified", "Verified"),
+        ("Suspended", "Suspended"),
+    ], default="Pending")
+    registered_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name
+
+class BuyerRequest(models.Model):
+    submitted_by = models.ForeignKey(
+        alx_settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True, blank=True,
+        related_name="+"
+    )
+
+    listing = models.ForeignKey(
+        "LivestockListing",
+        on_delete=models.PROTECT,
+        null=True, blank=True,
+        related_name="buyer_enquiries"
+    )
+
+    name = models.CharField(max_length=150)
+    business = models.CharField(max_length=150, blank=True)
+    phone = models.CharField(max_length=25)
+    location = models.CharField(max_length=150)
+    quantity = models.PositiveIntegerField()
+    min_weight = models.PositiveIntegerField()
+    max_weight = models.PositiveIntegerField()
+    budget_per_kg = models.DecimalField(max_digits=10, decimal_places=2)
+    required_date = models.DateField()
+    status = models.CharField(max_length=20, choices=[
+        ("Pending", "Pending"),
+        ("Approved", "Approved"),
+        ("Completed", "Completed"),
+        ("Cancelled", "Cancelled"),
+    ], default="Pending")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name
+
+
+from django.db import models
+from django.core.validators import MinValueValidator
+
+class LivestockPriceReport(models.Model):
+    livestock = models.CharField(max_length=50)
+    state = models.CharField(max_length=50)
+    market = models.CharField(max_length=150)
+    grade = models.CharField(max_length=100, blank=True)
+    price = models.DecimalField(max_digits=12, decimal_places=2, validators=[MinValueValidator(0.01)])
+    basis = models.CharField(max_length=10, choices=[("kg","Per kg"),("head","Per animal")])
+    price_type = models.CharField(max_length=20, choices=[('asking', 'Asking price'), ('completed', 'Completed sale'), ('buyer_offer', 'Buyer offer')])
+    source = models.CharField(max_length=200)
+    report_date = models.DateField()
+    status = models.CharField(max_length=20, choices=[("pending","Pending"),("verified","Verified"),("rejected","Rejected")], default="pending")
+
+    def __str__(self):
+        return f"{self.livestock} - {self.state} - {self.price}"
+
+
+from .listing_photos import ListingPhotoStorage
+
+class LivestockListing(models.Model):
+    submitted_by = models.ForeignKey(
+        alx_settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True, blank=True,
+        related_name="+"
+    )
+
+    farm = models.ForeignKey(
+        Farm, on_delete=models.PROTECT,
+        null=True, blank=True
+    )
+    farm_name = models.CharField(max_length=150)
+    phone = models.CharField(max_length=25)
+    livestock = models.CharField(max_length=50)
+    breed = models.CharField(max_length=100)
+    quantity = models.PositiveIntegerField(
+        validators=[MinValueValidator(1)]
+    )
+    average_weight = models.DecimalField(
+        max_digits=8, decimal_places=2,
+        validators=[MinValueValidator(0.01)]
+    )
+    asking_price_per_kg = models.DecimalField(
+        max_digits=12, decimal_places=2,
+        validators=[MinValueValidator(0.01)]
+    )
+    photo = models.ImageField(
+        upload_to="livestock/",
+        storage=ListingPhotoStorage(),
+        blank=True
+    )
+    description = models.TextField(blank=True)
+    status = models.CharField(max_length=20, choices=[
+        ("pending", "Pending"),
+        ("approved", "Approved"),
+        ("rejected", "Rejected")
+    ], default="pending")
+    availability = models.CharField(max_length=20, choices=[
+        ("available", "Available"),
+        ("reserved", "Reserved"),
+        ("sold", "Sold")
+    ], default="available")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        if self.status == "approved":
+            if not self.farm or self.farm.status != "Verified":
+                raise ValidationError("Select a verified farm before approval.")
+
+    def __str__(self):
+        return f"{self.livestock} - {self.farm_name}"
+
+
+from django.utils import timezone
+from django.core.validators import URLValidator
+
+class NewsArticle(models.Model):
+    cover_photo = models.ImageField(
+        upload_to="news/",
+        storage=ListingPhotoStorage(),
+        blank=True
+    )
+    photo_credit = models.CharField(max_length=200, blank=True)
+
+    CATEGORIES = [
+        ("market", "Market Watch"),
+        ("industry", "Industry News"),
+        ("economics", "Farm Economics"),
+        ("health", "Livestock Health"),
+        ("policy", "Policy and Regulation"),
+        ("education", "Farm Education"),
+        ("network", "ALX Network Updates"),
+        ("weekly", "Weekly Market Brief")
+    ]
+
+    title = models.CharField(max_length=200)
+    slug = models.SlugField(max_length=220, unique=True)
+    category = models.CharField(max_length=30, choices=CATEGORIES)
+    summary = models.TextField(max_length=600)
+    content = models.TextField()
+    author = models.CharField(max_length=150, default="ALX Editorial Team")
+    source_name = models.CharField(max_length=200, blank=True)
+    source_url = models.URLField(
+        blank=True,
+        validators=[URLValidator(schemes=["http", "https"])]
+    )
+    featured = models.BooleanField(default=False)
+    status = models.CharField(max_length=20, choices=[
+        ("draft", "Draft"),
+        ("published", "Published"),
+        ("archived", "Archived")
+    ], default="draft")
+    published_at = models.DateTimeField(default=timezone.now)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.title
+
+
+class NewsSource(models.Model):
+    name = models.CharField(max_length=200, unique=True)
+    website = models.URLField()
+    category = models.CharField(max_length=100)
+    country = models.CharField(max_length=100, default="Nigeria")
+    verified = models.BooleanField(default=False)
+    active = models.BooleanField(default=True)
+    notes = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        ordering = ["name"]
+
+
+class ALXMarketAlert(models.Model):
+    CATEGORIES = [
+        ("price", "Market Price Update"),
+        ("feed", "Feed Price Alert"),
+        ("disease", "Disease and Biosecurity"),
+        ("demand", "Buyer Demand"),
+        ("supply", "Livestock Availability"),
+        ("policy", "Government Policy"),
+        ("opportunity", "Business Opportunity"),
+    ]
+
+    PRIORITIES = [
+        ("normal", "Normal"),
+        ("important", "Important"),
+        ("urgent", "Urgent"),
+    ]
+
+    title = models.CharField(max_length=220)
+    category = models.CharField(max_length=30, choices=CATEGORIES)
+    priority = models.CharField(max_length=20, choices=PRIORITIES, default="normal")
+    location = models.CharField(max_length=150, blank=True)
+    description = models.TextField()
+    source_url = models.URLField(blank=True)
+    verified = models.BooleanField(default=False)
+    published = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Market Alert"
+        verbose_name_plural = "Market Alerts"
+
+
+from django.conf import settings
+
+class ALXEmailVerification(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="alx_email_verification"
+    )
+    verified_email = models.EmailField()
+    verified_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.verified_email
+
+    class Meta:
+        verbose_name = "Email Verification"
+        verbose_name_plural = "Email Verifications"
+=== RELEVANT TEMPLATES ===
+C:\Users\HomePC\AIF-Workspace\AIF-Livestock-Exchange\marketplace\templates\marketplace\account_dashboard.html
+C:\Users\HomePC\AIF-Workspace\AIF-Livestock-Exchange\marketplace\templates\marketplace\alx_base.html
+C:\Users\HomePC\AIF-Workspace\AIF-Livestock-Exchange\marketplace\templates\marketplace\management_dashboard.html
+C:\Users\HomePC\AIF-Workspace\AIF-Livestock-Exchange\marketplace\templates\marketplace\market_alerts.html
+C:\Users\HomePC\AIF-Workspace\AIF-Livestock-Exchange\marketplace\templates\marketplace\market_intelligence.html
+C:\Users\HomePC\AIF-Workspace\AIF-Livestock-Exchange\marketplace\templates\marketplace\market_intelligence_v2.html
+C:\Users\HomePC\AIF-Workspace\AIF-Livestock-Exchange\marketplace\templates\marketplace\market_oversight.html
+C:\Users\HomePC\AIF-Workspace\AIF-Livestock-Exchange\marketplace\templates\marketplace\news_article.html
+C:\Users\HomePC\AIF-Workspace\AIF-Livestock-Exchange\marketplace\templates\marketplace\news_centre.html
+C:\Users\HomePC\AIF-Workspace\AIF-Livestock-Exchange\marketplace\templates\marketplace\price_index.html
+=== MARKET AND NEWS FUNCTIONS ===
+
+marketplace\alx_accounts.py:28:def account_dashboard(request):
+marketplace\alx_alerts.py:7:def market_alerts(request):
+marketplace\alx_dashboard.py:9:def account_dashboard(request):
+marketplace\alx_management.py:13:def market_oversight(request):
+marketplace\alx_news.py:8:def published_news():
+marketplace\alx_news.py:14:def news_centre(request):
+marketplace\alx_news.py:42:def news_article(request, slug):
+marketplace\alx_news.py:54:def news_cover(request, pk):
+marketplace\alx_price_report.py:13:    def clean_price(self):
+marketplace\alx_price_report.py:19:def report_price(request):
+marketplace\livestock_marketplace.py:29:def livestock_marketplace(request):
+marketplace\management_dashboard.py:9:def management_dashboard(request):
+marketplace\market_intelligence.py:5:def market_intelligence(request):
+marketplace\price_index.py:8:def livestock_price_index(request):
+marketplace\test_alx_functional.py:15:    def test_market_alerts_page(self):
+marketplace\test_alx_membership.py:52:    def test_private_dashboard(self):
+marketplace\test_alx_membership.py:56:    def test_authenticated_dashboard(self):
+marketplace\test_alx_security.py:11:    def test_public_market_alerts(self):
+
+

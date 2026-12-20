@@ -1,0 +1,43 @@
+{% extends "marketplace/alx_base.html" %}
+{% block title %}ALX | Profitability Calculator{% endblock %}
+{% block content %}
+<main class="alx-page">
+<h1>Profitability Calculator</h1>
+
+<h2>Understand Your Production Profitability</h2>
+<p>Calculate production expenses, projected revenue and financial performance before selling livestock.</p>
+<div class="layout">
+<div class="panel">
+<h2>Production Information</h2>
+<p>Enter purchase cost, daily feed quantity and selling weight per animal. Enter other expenses for the entire group.</p>
+<form method="post">
+{% csrf_token %}
+{{ form.as_p }}
+<button type="submit">Calculate Profitability</button>
+</form>
+</div>
+<div class="panel">
+<h2>Financial Performance</h2>
+{% if results %}
+<div class="metric">Production Status<strong>{{ results.status }}</strong></div>
+<div class="metric">Projected Revenue<strong>&#8358;{{ results.revenue|floatformat:2 }}</strong></div>
+<div class="metric">Acquisition Cost<strong>&#8358;{{ results.purchase|floatformat:2 }}</strong></div>
+<div class="metric">Total Feed Consumption<strong>{{ results.feed_qty|floatformat:2 }} kg</strong></div>
+<div class="metric">Feed Expenditure<strong>&#8358;{{ results.feed_cost|floatformat:2 }}</strong></div>
+<div class="metric">Other Expenses<strong>&#8358;{{ results.expenses|floatformat:2 }}</strong></div>
+<div class="metric">Total Production Cost<strong>&#8358;{{ results.total|floatformat:2 }}</strong></div>
+<div class="metric">Net Profit<strong>&#8358;{{ results.profit|floatformat:2 }}</strong></div>
+<div class="metric">Profit Per Animal<strong>&#8358;{{ results.per_animal|floatformat:2 }}</strong></div>
+<div class="metric">Break-even Price<strong>&#8358;{{ results.breakeven|floatformat:2 }}/kg</strong></div>
+<div class="metric">Return on Investment<strong>{{ results.roi|floatformat:2|default_if_none:"N/A" }}{% if results.roi != None %}%{% endif %}</strong></div>
+<div class="metric">Net Profit Margin<strong>{{ results.margin|floatformat:2|default_if_none:"N/A" }}{% if results.margin != None %}%{% endif %}</strong></div>
+<div class="metric">Feed Cost Per kg Gained<strong>{% if results.gain_cost != None %}&#8358;{{ results.gain_cost|floatformat:2 }}{% else %}Enter starting weight{% endif %}</strong></div>
+{% else %}
+<p>Enter your production information to generate a financial assessment.</p>
+{% endif %}
+<p>Results are estimates based on the information supplied. Include all relevant expenses for a realistic assessment.</p>
+</div>
+</div>
+
+</main>
+{% endblock %}

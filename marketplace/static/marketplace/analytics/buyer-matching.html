@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALX | Buyer Matching</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#F8F6EF;color:#242424;font-family:Arial,sans-serif}
+header {background:#163B2B;color:white;padding:35px 6%;border-bottom:4px solid #C5A45D}
+main {max-width:1100px;margin:auto;padding:25px}
+.card {background:white;border:1px solid #ddd;border-radius:10px;padding:24px;margin-bottom:20px}
+h2,h3 {color:#163B2B}
+input,button {padding:12px;margin:5px 0;border-radius:6px;border:1px solid #ccc}
+button {background:#163B2B;color:white;cursor:pointer}
+a {color:#163B2B}
+.badge {background:#F8F6EF;color:#163B2B;padding:8px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<header>
+<small>AIF LIVESTOCK EXCHANGE</small>
+<h1>Buyer-to-Farm Matching</h1>
+<p>Discover compatible livestock listings from verified farms.</p>
+</header>
+
+<main>
+
+<p><a href="/account/dashboard/">Return to Account Dashboard</a></p>
+
+<div class="card">
+<h2>Find Compatible Farms</h2>
+<label for="requestId">Buyer Request ID</label><br>
+<input id="requestId" type="number" min="1" step="1" placeholder="Enter request ID">
+<button onclick="findMatches()">Find Matches</button>
+<p id="status" role="status"></p>
+</div>
+
+<div id="results"></div>
+
+</main>
+
+<script>
+async function findMatches() {
+    const id = document.getElementById("requestId").value;
+    const status = document.getElementById("status");
+    const results = document.getElementById("results");
+
+    results.replaceChildren();
+
+    if (!/^[1-9]\d*$/.test(id)) {
+        status.textContent = "Enter a valid buyer request ID.";
+        return;
+    }
+
+    status.textContent = "Searching verified farms...";
+
+    try {
+        const response = await fetch(
+            "/api/buyer-matches/" + id + "/"
+        );
+
+        if (response.status === 401) {
+            status.textContent = "Please log in to your ALX account.";
+            return;
+        }
+
+        if (response.status === 404) {
+            status.textContent = "Request unavailable or access restricted.";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Matching service unavailable.");
+        }
+
+        const data = await response.json();
+        const matches = data.matches || [];
+
+        status.textContent = data.message ||
+            matches.length + " compatible listings found.";
+
+        matches.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const title = document.createElement("h3");
+            title.textContent = item.farm;
+            card.appendChild(title);
+
+            const details = [
+                ["Livestock", item.livestock],
+                ["Breed", item.breed],
+                ["Location", item.state],
+                ["Available quantity", item.quantity],
+                ["Average weight", item.average_weight + " kg"],
+                ["Price per kg", "NGN " + item.price_per_kg],
+                ["Matching score", item.score + "/100"]
+            ];
+
+            details.forEach(([label,value]) => {
+                const p = document.createElement("p");
+                p.textContent = label + ": " + value;
+                card.appendChild(p);
+            });
+
+            const link = document.createElement("a");
+            link.href = "/livestock-marketplace/";
+            link.textContent = "Explore Marketplace";
+            card.appendChild(link);
+
+            results.appendChild(card);
+        });
+
+    } catch(error) {
+        status.textContent = error.message;
+    }
+}
+</script>
+
+</body>
+</html>

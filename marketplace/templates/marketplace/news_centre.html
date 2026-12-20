@@ -1,0 +1,109 @@
+
+{% extends "marketplace/alx_base.html" %}
+{% block title %}ALX | News and Agricultural Insights{% endblock %}
+{% block content %}
+<main class="alx-page">
+
+<div style="background:#163B2B;color:#F8F6EF;padding:40px;border-bottom:4px solid #C5A45D;border-radius:12px">
+<div class="eyebrow">AGRICULTURAL INFORMATION CENTRE</div>
+<h1>ALX News &amp; Insights</h1>
+<p>Market developments, livestock intelligence and practical agricultural knowledge.</p>
+</div>
+
+
+{% if headlines %}
+<div style="background:#163B2B;color:white;padding:18px;margin-top:20px;border-left:5px solid #C5A45D">
+<strong style="color:#C5A45D">LATEST HEADLINES</strong>
+{% for item in headlines %}
+<p><a style="color:#F8F6EF" href="{% url 'alx_news_article' item.slug %}">{{ item.title }}</a></p>
+{% endfor %}
+</div>
+{% endif %}
+
+{% if featured %}
+<div class="card" style="margin-top:25px">
+<div class="layout">
+<div>
+<span class="badge">FEATURED PUBLICATION</span>
+<h1>{{ featured.title }}</h1>
+<p>{{ featured.summary }}</p>
+<p>{{ featured.published_at|date:"d F Y" }}</p>
+<a class="button" href="{% url 'alx_news_article' featured.slug %}">Read Featured Article</a>
+</div>
+{% if featured.cover_photo %}
+<div>
+<img src="{% url 'alx_news_cover' featured.pk %}"
+alt="{{ featured.title }}"
+style="width:100%;max-height:400px;object-fit:cover;border-radius:10px;border:2px solid #C5A45D">
+{% if featured.photo_credit %}
+<p><small>Photo: {{ featured.photo_credit }}</small></p>
+{% endif %}
+</div>
+{% endif %}
+</div>
+</div>
+{% endif %}
+<section style="margin-top:25px">
+<form method="get">
+<label>Search agricultural news</label>
+<input name="q" value="{{ q }}" placeholder="Search articles">
+<p>
+<label>News category</label>
+<select name="category">
+<option value="">All categories</option>
+{% for value,label in categories %}
+<option value="{{ value }}" {% if category == value %}selected{% endif %}>{{ label }}</option>
+{% endfor %}
+</select>
+</p>
+<button type="submit">Explore News</button>
+<a href="/news/">Reset</a>
+</form>
+</section>
+
+<h2>Latest Agricultural Insights</h2>
+
+<div class="grid">
+{% for article in articles %}
+<div class="card">
+
+{% if article.cover_photo %}
+<img src="{% url 'alx_news_cover' article.pk %}"
+alt="{{ article.title }}"
+loading="lazy"
+style="width:100%;height:230px;object-fit:cover;border-radius:8px;border:2px solid #C5A45D">
+{% if article.photo_credit %}
+<p><small>Photo: {{ article.photo_credit }}</small></p>
+{% endif %}
+{% endif %}
+<span class="badge">{{ article.get_category_display }}</span>
+{% if article.featured %}
+<span class="badge">FEATURED</span>
+{% endif %}
+<h2>{{ article.title }}</h2>
+<p>{{ article.summary }}</p>
+<p><small>{{ article.published_at|date:"d F Y" }} | {{ article.author }}</small></p>
+<a class="button" href="{% url 'alx_news_article' article.slug %}">Read Article</a>
+</div>
+{% empty %}
+<div class="card">
+<h2>No articles available</h2>
+<p>Published agricultural news and insights will appear here.</p>
+</div>
+{% endfor %}
+</div>
+
+<p>
+{% if articles.has_previous %}
+<a href="?page={{ articles.previous_page_number }}&amp;q={{ q|urlencode }}&amp;category={{ category|urlencode }}">Previous</a>
+{% endif %}
+
+Page {{ articles.number }} of {{ articles.paginator.num_pages }}
+
+{% if articles.has_next %}
+<a href="?page={{ articles.next_page_number }}&amp;q={{ q|urlencode }}&amp;category={{ category|urlencode }}">Next</a>
+{% endif %}
+</p>
+
+</main>
+{% endblock %}

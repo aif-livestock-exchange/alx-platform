@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: alx-market
+    runtime: python
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.production
+      - key: ALX_SECRET_KEY
+        generateValue: true
+      - key: ALX_ALLOWED_HOSTS
+        sync: false
+      - key: ALX_CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: ALX_MEDIA_ROOT
+        sync: false

@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALX Profitability Calculator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f5;font-family:Arial;color:#173c30}
+header{background:#10392c;color:white;padding:35px}
+main{max-width:1000px;margin:auto;padding:25px}
+a{color:#bd984e;font-weight:bold}
+.card{background:white;padding:25px;border-radius:12px;margin-bottom:20px}
+label{display:block;font-weight:bold;margin-bottom:8px}
+input{width:100%;padding:12px;border:1px solid #ccc;border-radius:6px}
+button{background:#10392c;color:white;padding:15px 25px;border:0;border-radius:6px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.metric{background:#edf3ef;padding:20px;border-radius:8px}
+.metric strong{display:block;font-size:24px;margin-top:10px}
+.errorlist{color:#a00000}
+</style>
+</head>
+<body>
+<header>
+<a href="/">ALX HOME</a> |
+<a href="/market-intelligence/">MARKET INTELLIGENCE</a> |
+<a href="/price-index/">PRICE INDEX</a>
+<h1>Livestock Profitability Calculator</h1>
+<p>Evaluate production costs, revenue and projected returns.</p>
+</header>
+<main>
+<div class="card">
+<h2>Production and Sales Information</h2>
+<form method="post">
+{% csrf_token %}
+{{ form.as_p }}
+<button type="submit">Calculate Profitability</button>
+</form>
+</div>
+
+{% if results %}
+<div class="card">
+<h2>Financial Projection</h2>
+<div class="grid">
+<div class="metric">Purchase Cost<strong>NGN {{ results.purchase|floatformat:2 }}</strong></div>
+<div class="metric">Feed Required<strong>{{ results.feed_qty|floatformat:2 }} kg</strong></div>
+<div class="metric">Feed Cost<strong>NGN {{ results.feed_cost|floatformat:2 }}</strong></div>
+<div class="metric">Total Expenses<strong>NGN {{ results.total|floatformat:2 }}</strong></div>
+<div class="metric">Expected Revenue<strong>NGN {{ results.revenue|floatformat:2 }}</strong></div>
+<div class="metric">Projected Profit / Loss<strong>NGN {{ results.profit|floatformat:2 }}</strong></div>
+<div class="metric">Profit Per Animal<strong>NGN {{ results.per_animal|floatformat:2 }}</strong></div>
+<div class="metric">Break-even Price/kg<strong>NGN {{ results.breakeven|floatformat:2 }}</strong></div>
+<div class="metric">Return on Investment<strong>{% if results.roi != None %}{{ results.roi|floatformat:2 }}%{% else %}Unavailable{% endif %}</strong></div>
+</div>
+<p>Estimates assume all animals reach the expected sale weight and are sold. Include medication, transport, labour and other costs under expenses.</p>
+</div>
+{% endif %}
+</main>
+</body>
+</html>

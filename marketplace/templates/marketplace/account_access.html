@@ -1,0 +1,30 @@
+
+{% extends "marketplace/alx_base.html" %}
+{% block title %}ALX | Account Access{% endblock %}
+{% block content %}
+<main class="alx-page">
+<div class="panel" style="max-width:580px;margin:auto">
+<div class="eyebrow">ALX MEMBER ACCESS</div>
+<h2>{{ heading }}</h2>
+
+<p>Connect with the agricultural marketplace through your personal account.</p>
+
+<form method="post">
+{% csrf_token %}
+{{ form.as_p }}
+{% if next %}
+<input type="hidden" name="next" value="{{ next }}">
+{% endif %}
+<button type="submit">
+{% if signup %}Create Account{% else %}Sign In{% endif %}
+</button>
+</form>
+
+{% if signup %}
+<p>Already registered? <a href="/account/login/">Sign In</a></p>
+{% else %}
+<p>New to ALX? <a href="/account/register/">Create Account</a></p>
+{% endif %}
+</div>
+</main>
+{% endblock %}

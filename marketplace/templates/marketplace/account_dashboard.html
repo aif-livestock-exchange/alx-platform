@@ -1,0 +1,96 @@
+
+{% extends "marketplace/alx_base.html" %}
+{% block title %}ALX | Member Dashboard{% endblock %}
+{% block content %}
+<main class="alx-page">
+
+<div style="background:#163B2B;color:#F8F6EF;padding:30px;border-bottom:4px solid #C5A45D;border-radius:10px">
+<div class="eyebrow">ALX MEMBER PORTAL</div>
+<h1>Welcome, {{ request.user.username }}</h1>
+<p>Manage your livestock submissions and purchase enquiries.</p>
+</div>
+
+<div class="grid" style="margin-top:25px">
+<div class="card">
+<h2>My Livestock Listings</h2>
+<h1>{{ listings.count }}</h1>
+<a class="button" href="/livestock-marketplace/#submit">List Livestock</a>
+</div>
+
+<div class="card">
+<h2>My Buyer Enquiries</h2>
+<h1>{{ enquiries.count }}</h1>
+<a class="button" href="/livestock-marketplace/">Explore Marketplace</a>
+</div>
+</div>
+
+
+<section>
+<h2>My Registered Farms</h2>
+<p>Monitor your farm registration and verification status.</p>
+<a class="button" href="/register-farm/">Register a Farm</a>
+
+<table>
+<tr>
+<th>Farm Name</th>
+<th>State</th>
+<th>Location</th>
+<th>Capacity</th>
+<th>Verification Status</th>
+</tr>
+{% for farm in farms %}
+<tr>
+<td>{{ farm.name }}</td>
+<td>{{ farm.state }}</td>
+<td>{{ farm.lga }}</td>
+<td>{{ farm.capacity }}</td>
+<td>{{ farm.status }}</td>
+</tr>
+{% empty %}
+<tr>
+<td colspan="5">No farms linked to this account.</td>
+</tr>
+{% endfor %}
+</table>
+</section>
+<section>
+<h2>My Livestock Records</h2>
+<table>
+<tr>
+<th>Livestock</th><th>Quantity</th><th>Status</th><th>Availability</th>
+</tr>
+{% for item in listings %}
+<tr>
+<td>{{ item.livestock }}</td>
+<td>{{ item.quantity }}</td>
+<td>{{ item.get_status_display }}</td>
+<td>{{ item.get_availability_display }}</td>
+</tr>
+{% empty %}
+<tr><td colspan="4">No livestock submissions linked to this account.</td></tr>
+{% endfor %}
+</table>
+</section>
+
+<section>
+<h2>My Buyer Requests and Purchase Enquiries</h2>
+<table>
+<tr><th>Reference</th><th>Quantity</th><th>Status</th></tr>
+{% for item in enquiries %}
+<tr>
+<td>ALX-BR-{{ item.pk }}</td>
+<td>{{ item.quantity }}</td>
+<td>{{ item.status }}</td>
+</tr>
+{% empty %}
+<tr><td colspan="3">No enquiries linked to this account.</td></tr>
+{% endfor %}
+</table>
+</section>
+
+<form method="post" action="/account/logout/">
+{% csrf_token %}
+<button type="submit">Sign Out</button>
+</form>
+</main>
+{% endblock %}
